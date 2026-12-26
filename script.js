@@ -1,4 +1,5 @@
 const { useEffect, useState } = React;
+const schoolWhatsAppNumber = "917654028773";
 
 function FacilityIllustration({ type }) {
   const scenes = {
@@ -140,7 +141,7 @@ function App() {
       `Class interested in: ${formData.get("class")}`,
       `Message: ${formData.get("message") || "Please contact me about admission."}`
     ].join("\n");
-    setWhatsAppUrl(`https://wa.me/917654028773?text=${encodeURIComponent(message)}`);
+    setWhatsAppUrl(`https://wa.me/${schoolWhatsAppNumber}?text=${encodeURIComponent(message)}`);
     event.currentTarget.reset();
   };
 
@@ -184,10 +185,10 @@ function App() {
         </section>
 
         <section className="highlights" aria-label="School highlights">
-          <article><strong>Nursery</strong><span>Play-based learning</span></article>
-          <article><strong>Primary</strong><span>Strong foundations</span></article>
-          <article><strong>Middle</strong><span>Skill development</span></article>
-          <article><strong>Senior</strong><span>Career readiness</span></article>
+          <article><strong>Nursery</strong><span>Pre-primary learning</span></article>
+          <article><strong>Classes 1–5</strong><span>Primary education</span></article>
+          <article><strong>Classes 6–8</strong><span>CBSE curriculum</span></article>
+          <article><strong>Classes 9–10</strong><span>BSEB curriculum</span></article>
         </section>
 
         <section className="about section" id="about">
@@ -264,12 +265,29 @@ function App() {
             <div className="contact-lines">
               <p><span>Address</span><strong>Karmouni, Gaya, Bihar</strong></p>
             </div>
+            <div className="contact-actions">
+              <a className="button primary" href={`https://wa.me/${schoolWhatsAppNumber}?text=${encodeURIComponent("Namaste, mujhe admission ke baare mein jaankari chahiye.")}`} target="_blank" rel="noopener noreferrer">WhatsApp enquiry <span>→</span></a>
+              <a className="button text" href={"https://www.google.com/maps/search/?api=1&query=The%20World%20Public%20School%2C%20Karmouni%2C%20Gaya%2C%20Bihar"} target="_blank" rel="noopener noreferrer">Find us on Maps <span>→</span></a>
+            </div>
           </div>
           <form className="contact-form reveal" onSubmit={submitEnquiry}>
             <label>Parent / Student name<input name="name" required placeholder="Enter name" /></label>
             <label>Phone number<input name="phone" required placeholder="+91" /></label>
             <label>Class interested in
-              <select name="class"><option>Up to Class 8 — CBSE</option><option>Class 9 — BSEB</option><option>Class 10 — BSEB</option></select>
+              <select name="class" defaultValue="" required>
+                <option value="" disabled>Select a class</option>
+                <option>Nursery</option>
+                <option>Class 1 — CBSE</option>
+                <option>Class 2 — CBSE</option>
+                <option>Class 3 — CBSE</option>
+                <option>Class 4 — CBSE</option>
+                <option>Class 5 — CBSE</option>
+                <option>Class 6 — CBSE</option>
+                <option>Class 7 — CBSE</option>
+                <option>Class 8 — CBSE</option>
+                <option>Class 9 — BSEB</option>
+                <option>Class 10 — BSEB</option>
+              </select>
             </label>
             <label>Message<textarea name="message" rows="3" placeholder="Write your question"></textarea></label>
             <button className="button primary" type="submit">Send enquiry <span>→</span></button>
