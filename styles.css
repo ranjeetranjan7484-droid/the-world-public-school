@@ -34,10 +34,10 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; border: 0; border-radius: 3px; padding: 0 22px; font-weight: 800; cursor: pointer; }
 .button.primary { background: var(--navy); color: #fff; }
 .button.text { min-height: auto; padding: 0; color: var(--navy); }
-.hero-image { height: auto; position: relative; padding: 45px 7% 45px 4%; }
-.hero-image img { width: 100%; height: auto; object-fit: contain; border-radius: 8px 0 0 8px; animation: heroIn 1s ease-out both; }
-.location-badge { position: absolute; left: 0; bottom: 90px; background: #fff; border-radius: 4px; padding: 15px 18px; font-weight: 800; box-shadow: 0 12px 35px rgba(7,30,67,.12); animation: float 3s ease-in-out infinite; }
-.location-badge span { color: #4c9c65; }
+.hero-image { height: auto; position: relative; display: grid; place-items: center; padding: 40px 5%; }
+.hero-logo-wrap { width: 100%; max-width: 490px; position: relative; display: grid; place-items: center; }
+.hero-logo-wrap::before { content: ""; position: absolute; width: 84%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(49,121,184,.14), rgba(49,121,184,0) 70%); animation: logoGlow 4.5s ease-in-out infinite; }
+.hero-logo { display: block; position: relative; z-index: 1; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(7,30,67,.12)); animation: logoFloat 4.5s ease-in-out infinite; }
 .highlights { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1180px; margin: -44px auto 0; position: relative; z-index: 3; background: #fff; border: 1px solid #edf0f4; box-shadow: 0 18px 45px rgba(7,30,67,.08); }
 .highlights article { display: flex; flex-direction: column; align-items: center; padding: 28px 15px; border-right: 1px solid var(--line); }
 .highlights article:last-child { border-right: 0; }
@@ -84,8 +84,9 @@ footer { min-height: 110px; display: flex; align-items: center; justify-content:
 .footer-brand img { width: 55px; height: 55px; object-fit: contain; }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
-@keyframes heroIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes logoFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(-1deg); } }
+@keyframes logoGlow { 0%,100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
@@ -102,9 +103,8 @@ footer { min-height: 110px; display: flex; align-items: center; justify-content:
   .hero { grid-template-columns: 1fr; }
   .hero-copy { padding: 55px 24px 35px; }
   .hero h1 { font-size: 52px; }
-  .hero-image { height: auto; padding: 20px 24px 50px; }
-  .hero-image img { height: auto; }
-  .location-badge { left: 24px; bottom: 35px; }
+  .hero-image { height: auto; padding: 16px 24px 40px; }
+  .hero-logo-wrap { max-width: 350px; }
   .highlights { grid-template-columns: 1fr 1fr; margin: 0; }
   .highlights article:nth-child(2) { border-right: 0; }
   .highlights article { border-bottom: 1px solid var(--line); }

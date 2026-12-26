@@ -63,8 +63,9 @@ function App() {
             </div>
           </div>
           <div className="hero-image reveal">
-            <img src="./assets/school-photo.png" alt="The World Public School building" />
-            <div className="location-badge"><span>●</span> Karmouni, Gaya</div>
+            <div className="hero-logo-wrap">
+              <img className="hero-logo" src="./assets/school-emblem.png" alt="The World Public School logo: hands holding a globe" />
+            </div>
           </div>
         </section>
 
