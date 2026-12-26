@@ -90,14 +90,13 @@ function App() {
 
         <section className="academics section" id="academics">
           <div className="section-heading reveal">
-            <div><p className="eyebrow">Our academics</p><h2>Learning at every <em>stage</em></h2></div>
-            <p>Clear learning paths with attention to curiosity, confidence and each child's progress.</p>
+            <div><p className="eyebrow">Our academics</p><h2>School <em>curriculum</em></h2></div>
+            <p>CBSE up to Class 8, and BSEB for Classes 9 and 10.</p>
           </div>
           <div className="class-grid">
             {[
-              ["01", "Primary School", "Strong basics in language, mathematics and discovery."],
-              ["02", "Middle School", "Practical learning that builds independent thinking."],
-              ["03", "Senior School", "Focused preparation for examinations and future study."]
+              ["01", "Up to Class 8", "CBSE curriculum"],
+              ["02", "Classes 9–10", "BSEB curriculum"]
             ].map(([number, title, text]) => (
               <article className="class-card reveal" key={title}>
                 <span>{number}</span><h3>{title}</h3><p>{text}</p>
@@ -130,7 +129,7 @@ function App() {
             <label>Parent / Student name<input name="name" required placeholder="Enter name" /></label>
             <label>Phone number<input name="phone" required placeholder="+91" /></label>
             <label>Class interested in
-              <select name="class"><option>Nursery</option><option>Primary School</option><option>Middle School</option><option>Senior School</option></select>
+              <select name="class"><option>Up to Class 8 — CBSE</option><option>Class 9 — BSEB</option><option>Class 10 — BSEB</option></select>
             </label>
             <label>Message<textarea name="message" rows="3" placeholder="Write your question"></textarea></label>
             <button className="button primary" type="submit">Send enquiry <span>→</span></button>

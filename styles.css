@@ -55,7 +55,7 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 .academics > * { max-width: 1140px; margin-left: auto; margin-right: auto; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; }
 .section-heading > p { max-width: 410px; line-height: 1.7; }
-.class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 42px; }
+.class-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 820px; margin-top: 42px; }
 .class-card { background: #fff; border: 1px solid #e8ecf1; padding: 34px; transition: transform .3s, box-shadow .3s; }
 .class-card:hover { transform: translateY(-8px); box-shadow: 0 20px 45px rgba(7,30,67,.09); }
 .class-card > span { color: var(--gold); font-weight: 800; }
