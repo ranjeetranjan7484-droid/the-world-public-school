@@ -263,12 +263,12 @@ function App() {
             <p className="eyebrow">Get in touch</p>
             <h2>Admission <em>enquiry</em></h2>
             <div className="contact-lines">
-              <p><span>Address</span><strong>Karmouni, Gaya, Bihar</strong></p>
+              <p><span>Address</span><strong>Vill-Karmouni, P.O. Sadeokhap, P.S. Dobhi, Gaya, Bihar 824234</strong></p>
               <p><span>Email</span><strong><a href="mailto:theworldpublicschoolkarmouni@gmail.com">theworldpublicschoolkarmouni@gmail.com</a></strong></p>
             </div>
             <div className="contact-actions">
               <a className="button primary" href={`https://wa.me/${schoolWhatsAppNumber}?text=${encodeURIComponent("Namaste, mujhe admission ke baare mein jaankari chahiye.")}`} target="_blank" rel="noopener noreferrer">WhatsApp enquiry <span>→</span></a>
-              <a className="button text" href={"https://www.google.com/maps/search/?api=1&query=The%20World%20Public%20School%2C%20Karmouni%2C%20Gaya%2C%20Bihar"} target="_blank" rel="noopener noreferrer">Find us on Maps <span>→</span></a>
+              <a className="button text" href={"https://maps.google.com/maps?q=24.56515,84.92257&z=15"} target="_blank" rel="noopener noreferrer">Find us on Maps <span>→</span></a>
             </div>
           </div>
           <form className="contact-form reveal" onSubmit={submitEnquiry}>
@@ -299,7 +299,7 @@ function App() {
 
       <footer>
         <div className="footer-brand"><img src="./assets/school-emblem.png" alt="" /><strong>The World Public School</strong></div>
-        <p>Karmouni, Gaya, Bihar</p>
+        <p>Vill-Karmouni, P.O. Sadeokhap, P.S. Dobhi, Gaya, Bihar 824234</p>
         <p>© 2026 The World Public School</p>
       </footer>
     </React.Fragment>
