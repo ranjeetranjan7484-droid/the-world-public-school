@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ranjeetranjan7484-droid.github.io/the-world-public-school/sitemap.xml
