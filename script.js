@@ -264,6 +264,7 @@ function App() {
             <h2>Admission <em>enquiry</em></h2>
             <div className="contact-lines">
               <p><span>Address</span><strong>Karmouni, Gaya, Bihar</strong></p>
+              <p><span>Email</span><strong><a href="mailto:theworldpublicschoolkarmouni@gmail.com">theworldpublicschoolkarmouni@gmail.com</a></strong></p>
             </div>
             <div className="contact-actions">
               <a className="button primary" href={`https://wa.me/${schoolWhatsAppNumber}?text=${encodeURIComponent("Namaste, mujhe admission ke baare mein jaankari chahiye.")}`} target="_blank" rel="noopener noreferrer">WhatsApp enquiry <span>→</span></a>
