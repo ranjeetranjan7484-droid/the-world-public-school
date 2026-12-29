@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fc">
+  <title>KaamSetu - Service booking demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15231f;
+      --muted: #6d7d77;
+      --line: #e5ebe7;
+      --green: #117b5d;
+      --green-dark: #0b6248;
+      --green-soft: #eaf5ef;
+      --canvas: #f7f9f7;
+      --white: #fff;
+      --shadow: 0 18px 48px rgba(22, 45, 36, .1);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    @keyframes reveal-up { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes backdrop-appear { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modal-appear { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes orbit-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+    @keyframes float-soft { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 26px; padding: 0 max(24px, calc((100vw - 1180px) / 2)); background: var(--white); border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-size: 20px; font-weight: 850; letter-spacing: -.7px; white-space: nowrap; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: var(--green); color: #fff; }
+    .brand-mark svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .demo-label { margin-left: 7px; padding: 3px 7px; border-radius: 6px; background: #fff3dc; color: #895900; font-size: 10px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; vertical-align: 2px; }
+    .address-button { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); text-align: left; }
+    .address-button:hover { border-color: #b9d9cc; background: #fbfdfb; }
+    .address-icon { display: grid; place-items: center; color: var(--green); }
+    .address-icon svg, .profile svg { width: 18px; height: 18px; }
+    .address-chevron { margin-left: 5px; color: var(--muted); font-size: 17px; }
+    .address-copy small, .address-copy strong { display: block; }
+    .address-copy small { color: var(--muted); font-size: 11px; }
+    .address-copy strong { font-size: 13px; }
+    .top-links { display: flex; align-items: center; gap: 23px; margin-left: auto; }
+    .top-links a, .worker-link { color: #53645e; font-size: 13px; font-weight: 700; text-decoration: none; transition: color .15s; }
+    .top-links a:hover, .worker-link:hover { color: var(--green); }
+    .top-actions { display: flex; align-items: center; gap: 19px; }
+    .profile { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #f5f8f6; color: #486157; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 29px auto 72px; }
+    .hero { position: relative; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; min-height: 304px; padding: 38px 56px; overflow: hidden; border: 1px solid #dcebe3; border-radius: 26px; background: radial-gradient(circle at 81% 30%, rgba(255,255,255,.9), transparent 27%), linear-gradient(112deg, #edf7f1, #e7f3ec); }
+    .hero::after { content: ""; position: absolute; right: 24%; bottom: -170px; width: 340px; height: 340px; border: 1px solid rgba(17,123,93,.1); border-radius: 50%; box-shadow: 0 0 0 28px rgba(17,123,93,.025), 0 0 0 57px rgba(17,123,93,.02); }
+    .hero-copy { position: relative; z-index: 1; animation: reveal-up .55s ease-out both; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 11px; color: var(--green); font-size: 11px; font-weight: 850; letter-spacing: 1.2px; text-transform: uppercase; }
+    .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #e4a858; box-shadow: 0 0 0 4px rgba(228,168,88,.14); }
+    h1 { max-width: 540px; margin: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.12; letter-spacing: -1.8px; }
+    .hero-copy > p:not(.eyebrow) { max-width: 460px; margin: 14px 0 0; color: #5d7169; font-size: 15px; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; margin-top: 22px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 7px 15px rgba(17,123,93,.17); }
+    .hero-cta:hover { background: var(--green-dark); }
+    .hero-cta span { font-size: 17px; }
+    .hero-art { position: relative; z-index: 1; justify-self: center; display: grid; place-items: center; width: 250px; height: 225px; animation: reveal-up .65s .08s ease-out both; }
+    .hero-art-orbit { position: absolute; width: 195px; height: 195px; border-radius: 50%; background: rgba(255,255,255,.67); box-shadow: 0 0 0 17px rgba(255,255,255,.25); animation: orbit-breathe 6s ease-in-out infinite; }
+    .hero-art svg { position: relative; z-index: 1; width: 225px; height: 200px; overflow: visible; filter: drop-shadow(0 10px 9px rgba(27,79,59,.1)); }
+    .illustration-shadow { fill: none; stroke: #c7ded0; stroke-width: 7; stroke-linecap: round; }
+    .illustration-house { fill: #fff; stroke: #78a991; stroke-width: 3; stroke-linejoin: round; }
+    .illustration-roof { fill: none; stroke: #117b5d; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .illustration-door { fill: #d4e9dc; stroke: #78a991; stroke-width: 3; }
+    .illustration-window { fill: #e8f5f0; stroke: #78a991; stroke-width: 3; }
+    .illustration-sun { fill: #f3c875; stroke: #fff; stroke-width: 5; }
+    .hero-float { position: absolute; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid rgba(229,235,231,.9); border-radius: 10px; background: #fff; box-shadow: 0 8px 20px rgba(27,64,49,.1); color: #3f574d; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .hero-float svg { width: 15px; height: 15px; color: var(--green); }
+    .hero-float-one { top: 18px; right: -10px; animation: float-soft 4.8s ease-in-out infinite; }
+    .hero-float-two { bottom: 18px; left: -13px; animation: float-soft 5.4s .4s ease-in-out infinite reverse; }
+    .search-wrap { position: relative; width: min(710px, 100%); margin: -28px auto 16px; z-index: 2; animation: reveal-up .45s .12s ease-out both; }
+    .search { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 17px; border: 1px solid #e2e8e4; border-radius: 14px; background: var(--white); box-shadow: 0 12px 28px rgba(28,52,41,.1); }
+    .search-icon { display: flex; color: #73827c; }
+    .search-icon svg { width: 20px; height: 20px; }
+    .search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; }
+    .search input::placeholder { color: #8b9791; }
+    .search-shortcut { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--line); border-radius: 7px; color: #9aa49f; font-size: 15px; }
+    .trust-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; margin: 0 auto 32px; color: #687971; font-size: 11px; font-weight: 700; }
+    .trust-row span { display: flex; align-items: center; gap: 6px; }
+    .trust-row svg { width: 14px; height: 14px; color: var(--green); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 32px 0 16px; }
+    .section-head h2 { margin: 0; font-size: 22px; letter-spacing: -.6px; }
+    .section-head p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .text-button { border: 0; padding: 7px 0; background: none; color: var(--green); font-size: 13px; font-weight: 800; }
+    .tabs { display: flex; width: fit-content; gap: 4px; margin-bottom: 17px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .tab { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; padding: 10px 15px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .tab svg { width: 17px; height: 17px; }
+    .tab.active { background: var(--green-soft); color: var(--green-dark); }
+    .category-grid { display: flex; gap: 9px; overflow-x: auto; padding: 2px 2px 9px; scrollbar-color: #c7d8cf transparent; scrollbar-width: thin; }
+    .category { flex: 0 0 auto; min-height: 46px; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); white-space: nowrap; transition: transform .18s, border-color .18s, box-shadow .18s, background .18s; animation: reveal-up .35s ease-out both; }
+    .category:nth-child(2) { animation-delay: .03s; }
+    .category:nth-child(3) { animation-delay: .06s; }
+    .category:nth-child(4) { animation-delay: .09s; }
+    .category:nth-child(5) { animation-delay: .12s; }
+    .category:nth-child(6) { animation-delay: .15s; }
+    .category:hover, .category:focus-visible, .category[aria-pressed="true"] { transform: translateY(-2px); border-color: #b6d8c8; background: #fcfefc; box-shadow: 0 9px 22px rgba(27, 64, 49, .07); outline: none; }
+    .category-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: #eff6f1; color: var(--green); }
+    .category-icon svg { width: 17px; height: 17px; }
+    .category span:last-child { font-size: 12px; font-weight: 750; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .service-card { display: flex; flex-direction: column; min-height: 218px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); transition: transform .2s, box-shadow .2s, border-color .2s; animation: reveal-up .4s ease-out both; }
+    .service-card:nth-child(2) { animation-delay: .05s; }
+    .service-card:nth-child(3) { animation-delay: .1s; }
+    .service-card:nth-child(4) { animation-delay: .15s; }
+    .service-card:nth-child(5) { animation-delay: .2s; }
+    .service-card:nth-child(6) { animation-delay: .25s; }
+    .service-card:hover { transform: translateY(-3px); border-color: #d5e4dc; box-shadow: 0 13px 28px rgba(27,64,49,.07); }
+    .service-card-top { display: flex; justify-content: space-between; gap: 12px; }
+    .service-symbol { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: #eff6f1; color: var(--green); }
+    .service-symbol svg { width: 23px; height: 23px; }
+    .rating { color: #8c640c; font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .rating span { color: #e1a93f; font-size: 14px; }
+    .service-card h3 { margin: 15px 0 2px; font-size: 15px; }
+    .service-card > p { margin: 0; color: var(--muted); font-size: 12px; }
+    .service-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: auto; padding-top: 16px; }
+    .price { font-size: 15px; font-weight: 850; }
+    .price small { color: var(--muted); font-size: 11px; font-weight: 500; }
+    .book-button, .primary-button { border: 0; border-radius: 10px; padding: 10px 14px; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; transition: background .15s, transform .15s; }
+    .book-button:hover, .primary-button:hover { background: var(--green-dark); }
+    .book-button:active, .primary-button:active { transform: scale(.98); }
+    .availability { display: flex; align-items: center; gap: 5px; margin-top: 8px !important; color: var(--green) !important; font-size: 11px !important; }
+    .availability svg { width: 13px; height: 13px; }
+    .event-panel { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 8px 25px rgba(27,64,49,.035); }
+    .event-panel h3 { margin: 0 0 6px; font-size: 20px; }
+    .event-panel p { margin: 0; color: var(--muted); font-size: 13px; }
+    .event-services { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .event-item { display: flex; align-items: center; gap: 9px; padding: 11px; border: 1px solid var(--line); border-radius: 11px; color: #45584e; font-size: 12px; font-weight: 700; }
+    .event-item span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--green-soft); color: var(--green); }
+    .event-item svg { width: 18px; height: 18px; }
+    .event-cta { grid-column: 1 / -1; justify-self: start; margin-top: 2px; }
+    .booking-card { display: none; align-items: center; justify-content: space-between; gap: 18px; margin-top: 25px; padding: 17px 20px; border: 1px solid #a9d8c9; border-radius: 15px; background: #eff9f5; }
+    .booking-card.visible { display: flex; animation: reveal-up .35s ease-out both; }
+    .booking-info { display: flex; align-items: center; gap: 13px; }
+    .booking-check { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #d4efe4; color: var(--green); font-weight: 900; }
+    .booking-info strong, .booking-info small { display: block; }
+    .booking-info small { color: #59736b; font-size: 12px; }
+    .status-pill { padding: 7px 10px; border-radius: 20px; background: #dff2e9; color: var(--green-dark); font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .booking-list, .worker-list { display: grid; gap: 12px; }
+    .record-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .record-main { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .record-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--green-soft); color: var(--green); }
+    .record-icon svg { width: 21px; height: 21px; }
+    .record-copy { min-width: 0; }
+    .record-copy h3 { margin: 0; font-size: 14px; }
+    .record-copy p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .record-actions { display: flex; align-items: center; gap: 10px; }
+    .accept-button { border: 0; border-radius: 9px; padding: 9px 12px; background: var(--green); color: #fff; font-size: 11px; font-weight: 800; }
+    .accept-button:hover { background: var(--green-dark); }
+    .cancel-button { border: 1px solid #e8c8c5; border-radius: 9px; padding: 8px 11px; background: #fff; color: #9a3932; font-size: 11px; font-weight: 800; }
+    .cancel-button:hover { background: #fff5f4; }
+    .status-pill.status-in-progress { background: #e8efff; color: #31558b; }
+    .status-pill.status-completed { background: #dff2e9; color: var(--green-dark); }
+    .status-pill.status-cancelled { background: #f1f2f1; color: #606b65; }
+    .worker-note { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; padding: 13px 15px; border: 1px solid #dcebe3; border-radius: 12px; background: #f0f7f3; color: #52675d; }
+    .worker-note svg { flex: 0 0 19px; width: 19px; height: 19px; color: var(--green); }
+    .worker-note p { margin: 0; font-size: 12px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .trust-card { padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .trust-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--green-soft); color: var(--green); }
+    .trust-icon svg { width: 21px; height: 21px; }
+    .trust-card h3 { margin: 14px 0 5px; font-size: 14px; }
+    .trust-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .bottom-nav { display: none; }
+    svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(16, 29, 43, .48); }
+    .modal-backdrop.open { display: flex; animation: backdrop-appear .18s ease-out both; }
+    .modal { width: min(480px, 100%); max-height: min(90vh, 760px); overflow: auto; padding: 25px; border-radius: 20px; background: var(--white); box-shadow: var(--shadow); animation: modal-appear .22s ease-out both; }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 18px; }
+    .modal-head h2 { margin: 0; font-size: 21px; }
+    .modal-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .close-button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f2f4f6; color: #586274; font-size: 19px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field[hidden] { display: none; }
+    .field label { color: #465365; font-size: 12px; font-weight: 750; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 43px; border: 1px solid #dfe4ea; border-radius: 9px; padding: 10px 11px; outline: none; background: #fff; color: var(--ink); }
+    .field textarea { min-height: 73px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #64b79d; box-shadow: 0 0 0 3px rgba(8,126,99,.1); }
+    .field-hint { margin: 0; color: var(--muted); font-size: 11px; }
+    .modal-note { margin: 15px 0; color: var(--muted); font-size: 11px; }
+    .modal .primary-button { width: 100%; min-height: 46px; font-size: 13px; }
+    .auth-backdrop { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(16, 29, 43, .56); }
+    .auth-backdrop.open { display: flex; animation: backdrop-appear .18s ease-out both; }
+    .auth-card { width: min(420px, 100%); padding: 25px; border-radius: 20px; background: #fff; box-shadow: var(--shadow); animation: modal-appear .22s ease-out both; }
+    .auth-card .field { margin: 15px 0; }
+    .auth-actions { display: grid; gap: 10px; margin-top: 16px; }
+    .auth-switch { border: 0; padding: 8px; background: transparent; color: var(--green); font-size: 12px; font-weight: 750; }
+    .auth-message { min-height: 18px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .auth-user { overflow-wrap: anywhere; }
+    .live-note { padding: 12px 15px; border: 1px solid #dcebe3; border-radius: 12px; background: #f0f7f3; color: #52675d; font-size: 12px; }
+    .location-divider { display: flex; align-items: center; gap: 12px; margin: 15px 0; color: #89958f; font-size: 11px; }
+    .location-divider::before, .location-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .secondary-button { width: 100%; min-height: 45px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #cfe1d7; border-radius: 10px; background: #f6fbf8; color: var(--green-dark); font-size: 13px; font-weight: 800; }
+    .secondary-button:hover { border-color: #a6cdb8; background: var(--green-soft); }
+    .secondary-button svg { width: 18px; height: 18px; }
+    .location-help { min-height: 18px; margin: 11px 0 0; color: var(--muted); font-size: 11px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 20; max-width: calc(100vw - 40px); padding: 13px 17px; border-radius: 12px; background: #1b2a3d; color: #fff; box-shadow: var(--shadow); font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .empty-state { grid-column: 1/-1; padding: 28px; border: 1px dashed #cdd4de; border-radius: 15px; color: var(--muted); text-align: center; }
+    @media (max-width: 1000px) {
+      .top-links { gap: 14px; }
+    }
+    @media (max-width: 760px) {
+      .topbar { min-height: 64px; padding: 0 14px; gap: 10px; }
+      .brand { font-size: 17px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .demo-label { font-size: 9px; }
+      .address-button { min-height: 38px; padding: 4px 7px; gap: 6px; }
+      .address-icon svg { width: 17px; height: 17px; }
+      .address-copy small { font-size: 9px; }
+      .address-copy strong { max-width: 115px; overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+      .address-chevron { margin-left: 0; font-size: 14px; }
+      .top-links { display: none; }
+      .top-actions { gap: 8px; }
+      .worker-link { display: none; }
+      .profile { width: 34px; height: 34px; }
+      .profile svg { width: 18px; height: 18px; }
+      .page { width: calc(100% - 28px); margin: 15px auto 90px; }
+      .hero { grid-template-columns: 1fr 105px; min-height: 214px; padding: 24px 20px; border-radius: 19px; }
+      .hero::after { right: 5px; bottom: -140px; }
+      .hero-art { width: 112px; height: 125px; }
+      .hero-art-orbit { width: 98px; height: 98px; box-shadow: 0 0 0 10px rgba(255,255,255,.25); }
+      .hero-art svg { width: 126px; height: 118px; }
+      .hero-float { gap: 4px; padding: 6px 7px; font-size: 8px; }
+      .hero-float svg { width: 12px; height: 12px; }
+      .hero-float-one { top: 7px; right: -6px; }
+      .hero-float-two { bottom: 7px; left: -4px; }
+      h1 { font-size: 28px; letter-spacing: -.8px; }
+      .hero-copy > p:not(.eyebrow) { max-width: 250px; margin-top: 9px; font-size: 12px; }
+      .eyebrow { font-size: 9px; letter-spacing: .8px; }
+      .hero-cta { min-height: 38px; margin-top: 13px; padding: 0 12px; font-size: 11px; }
+      .search-wrap { margin: -24px 10px 14px; }
+      .search { height: 52px; }
+      .trust-row { justify-content: flex-start; gap: 10px 15px; margin: 0 6px 26px; font-size: 9px; }
+      .trust-row span { gap: 4px; }
+      .trust-row svg { width: 12px; height: 12px; }
+      .section-head { margin-top: 28px; }
+      .section-head h2 { font-size: 18px; }
+      .section-head p { font-size: 11px; }
+      .tabs { width: 100%; }
+      .tab { flex: 1; padding: 8px 7px; font-size: 12px; }
+      .category-grid { gap: 7px; margin-right: -2px; }
+      .category { min-height: 42px; gap: 6px; padding: 5px 9px; border-radius: 11px; }
+      .category-icon { width: 26px; height: 26px; border-radius: 8px; }
+      .category-icon svg { width: 16px; height: 16px; }
+      .category span:last-child { font-size: 11px; }
+      .service-grid { grid-template-columns: 1fr; gap: 10px; }
+      .service-card { min-height: 174px; padding: 15px; }
+      .service-card h3 { margin-top: 10px; }
+      .event-panel { grid-template-columns: 1fr; gap: 15px; padding: 19px; }
+      .event-services { grid-template-columns: 1fr 1fr; }
+      .booking-card { align-items: start; flex-direction: column; }
+      .trust-grid { grid-template-columns: 1fr; gap: 10px; }
+      .trust-card { display: grid; grid-template-columns: 42px 1fr; column-gap: 11px; padding: 14px; }
+      .trust-icon { grid-row: span 2; }
+      .trust-card h3 { align-self: end; margin: 0 0 2px; }
+      .trust-card p { align-self: start; font-size: 11px; }
+      .bottom-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 5; display: flex; justify-content: space-around; padding: 9px 4px calc(9px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
+      .bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 48px; border: 0; background: transparent; color: #8993a0; font-size: 9px; }
+      .bottom-nav button.active { color: var(--green); font-weight: 800; }
+      .bottom-nav svg { width: 19px; height: 19px; }
+      .modal { padding: 20px; border-radius: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KaamSetu home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span>KaamSetu <span class="demo-label" id="demoLabel">Demo</span></span></a>
+    <button class="address-button" type="button" id="addressButton" aria-label="Address chunein">
+      <span class="address-icon" data-icon="pin"></span><span class="address-copy"><small>Service location</small><strong id="addressLabel">Apna area chunein</strong></span><span class="address-chevron">⌄</span>
+    </button>
+    <nav class="top-links" aria-label="Primary navigation"><a href="#homeView" id="homeLink">Ghar ke kaam</a><a href="#eventsView" id="eventsLink">Shaadi & Events</a><a href="#bookingsView" id="bookingsLink">Bookings</a></nav>
+    <div class="top-actions"><a href="#worker" class="worker-link" id="workerLink">Partner banein</a><button class="profile" type="button" id="profileButton" aria-label="Profile"><span data-icon="user"></span></button></div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span></span> Aapke ghar ka har kaam</p><h1>Har kaam ke liye, apna trusted professional.</h1><p>Repair ho ya shaadi ki planning — bharosemand local experts, ek hi jagah.</p><button class="hero-cta" type="button" id="heroBrowse">Service dekhein <span aria-hidden="true">→</span></button></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-orbit"></div>
+        <svg viewBox="0 0 240 210" role="presentation">
+          <path class="illustration-shadow" d="M35 180h169" />
+          <path class="illustration-house" d="m47 106 70-57 72 57v68H47z" />
+          <path class="illustration-roof" d="m34 107 83-69 84 69" />
+          <path class="illustration-door" d="M98 174v-49h39v49" />
+          <path class="illustration-window" d="M61 119h24v25H61zm89 0h24v25h-24z" />
+          <circle class="illustration-sun" cx="188" cy="45" r="18" />
+        </svg>
+        <span class="hero-float hero-float-one"><span data-icon="check"></span> Verified experts</span>
+        <span class="hero-float hero-float-two"><span data-icon="star"></span> Kaam par bharosa</span>
+      </div>
+    </section>
+
+    <div class="search-wrap"><label class="search"><span class="search-icon" data-icon="search"></span><input id="searchInput" type="search" placeholder="Kaunsa kaam karwana hai?" aria-label="Service khojein"><span class="search-shortcut">⌕</span></label></div>
+    <div class="trust-row" aria-label="KaamSetu ke faayde"><span><i data-icon="check"></i> Verified professionals</span><span><i data-icon="price"></i> Pehle se clear estimate</span><span><i data-icon="support"></i> Booking support</span></div>
+
+    <div class="section-head"><div><h2>Aapko kya karwana hai?</h2><p>Service chunein aur booking request bhejein</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Service type">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-view="home"><span data-icon="home"></span> Ghar ke kaam</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="events"><span data-icon="spark"></span> Shaadi & Events</button>
+    </div>
+
+    <section id="homeView" data-page-view="home" aria-label="Ghar ki services">
+      <div class="category-grid" id="categoryGrid"></div>
+      <div class="section-head"><div><h2 id="serviceTitle">Ghar ki saari services</h2><p>Demo prices hain; final estimate kaam dekhne ke baad confirm hoga</p></div><button class="text-button" type="button" id="clearFilter">Sab dekhein</button></div>
+      <div class="service-grid" id="serviceGrid"></div>
+      <section class="booking-card" id="bookingCard" aria-live="polite">
+        <div class="booking-info"><span class="booking-check">✓</span><span><strong id="bookingTitle">Booking request bhej di</strong><small id="bookingDetails">Provider ka intezar</small></span></div>
+        <span class="status-pill" id="bookingStatus">Request bheji gayi</span>
+      </section>
+    </section>
+
+    <section id="eventsView" data-page-view="events" hidden aria-label="Shaadi aur event services">
+      <div class="section-head"><div><h2>Apne event ke liye vendors</h2><p>Date aur budget share karein, providers se quote paayein</p></div></div>
+      <div class="event-panel">
+        <div><h3>Shaadi ki planning, ek jagah</h3><p id="eventDescription">Mehndi, makeup, photo-video, decoration aur catering ke liye apni requirement bhejein. Yeh demo request hai; vendor abhi assign nahi hota.</p></div>
+        <div class="event-services">
+          <div class="event-item"><span data-icon="mehndi"></span>Mehndi artist</div><div class="event-item"><span data-icon="makeup"></span>Bridal makeup</div>
+          <div class="event-item"><span data-icon="photo"></span>Photo & video</div><div class="event-item"><span data-icon="decor"></span>Decoration</div>
+          <div class="event-item"><span data-icon="food"></span>Catering</div><div class="event-item"><span data-icon="music"></span>DJ & sound</div>
+        </div>
+        <button class="primary-button event-cta" type="button" id="eventQuote">Event ke quotes mangayein</button>
+      </div>
+    </section>
+
+    <section id="bookingsView" data-page-view="bookings" hidden aria-label="Meri bookings">
+      <div class="section-head"><div><h2>Meri bookings</h2><p>Request ka status dekhein ya kaam shuru hone se pehle cancel karein.</p></div></div>
+      <div class="booking-list" id="bookingList"></div>
+    </section>
+
+    <section id="workerView" data-page-view="worker" hidden aria-label="Partner workboard">
+      <div class="section-head"><div><h2>Partner workboard</h2><p>Requests accept karein, kaam shuru karein, phir complete mark karein.</p></div></div>
+      <div class="worker-note"><span data-icon="support"></span><p id="workerNoteText">Yahan sirf demo request summary dikhegi; customer ka phone aur address browser mein save nahi hoga.</p></div>
+      <p class="live-note" id="workerAccessNote" hidden>Asli worker requests dekhne ke liye approved partner account se sign in karein.</p>
+      <div class="worker-list" id="workerRequests"></div>
+    </section>
+
+    <div class="section-head" id="trustSection"><div><h2>Kaam se pehle bharosa</h2><p>Demo mein yeh details sample hain — real launch par verify honi chahiye.</p></div></div>
+    <div class="trust-grid">
+      <article class="trust-card"><span class="trust-icon" data-icon="badge"></span><h3>Verified professionals</h3><p>Profile, skills aur ID check ke baad hi providers list hon.</p></article>
+      <article class="trust-card"><span class="trust-icon" data-icon="price"></span><h3>Clear estimate</h3><p>Kaam shuru hone se pehle daam confirm karein.</p></article>
+      <article class="trust-card" id="worker"><span class="trust-icon" data-icon="partner"></span><h3>Local experts ke liye kaam</h3><p>Skilled professionals ko aas-paas ke customers se jodein.</p></article>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="active" type="button" data-nav="home"><span data-icon="home"></span>Home</button><button type="button" data-nav="bookings"><span data-icon="booking"></span>Bookings</button><button type="button" data-nav="events"><span data-icon="spark"></span>Events</button><button type="button" data-nav="worker"><span data-icon="partner"></span>Partner</button><button type="button" id="accountNav"><span data-icon="user"></span>Profile</button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><h2 id="modalTitle">Booking details</h2><p id="modalSubtitle">Apni details bharein</p></div><button class="close-button" type="button" id="closeModal" aria-label="Band karein">×</button></div>
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="field"><label for="customerName">Aapka naam</label><input id="customerName" name="name" autocomplete="name" required placeholder="Naam"></div>
+          <div class="field"><label for="customerPhone">Mobile number</label><input id="customerPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" required placeholder="10 digit number"></div>
+          <div class="field full"><label for="serviceAddress">Kaam ka address</label><input id="serviceAddress" name="address" autocomplete="street-address" required placeholder="Area, gali, ghar number"><p class="field-hint" id="serviceAddressHint">Ghar number, gali aur landmark likhein.</p></div>
+          <div class="field"><label for="serviceCity">Shehar / district</label><input id="serviceCity" name="city" autocomplete="address-level2" required placeholder="Jaise: Gaya"></div>
+          <div class="field"><label for="servicePincode">Pincode</label><input id="servicePincode" name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required placeholder="6 digit pincode"></div>
+          <div class="field full" id="budgetField" hidden><label for="eventBudget">Event ka andazee budget</label><select id="eventBudget" name="budget"><option value="">Budget chunein (optional)</option><option>₹10,000 tak</option><option>₹10,000–₹50,000</option><option>₹50,000–₹2 lakh</option><option>₹2 lakh se zyada</option></select></div>
+          <div class="field"><label for="bookingDate" id="dateLabel">Kaam ki date</label><input id="bookingDate" name="date" type="date" required></div>
+          <div class="field"><label for="bookingTime">Pasand ka samay</label><select id="bookingTime" name="time" required><option value="">Samay chunein</option><option>Subah (9–12)</option><option>Dopahar (12–3)</option><option>Shaam (3–6)</option></select></div>
+          <div class="field full"><label for="jobDetails" id="detailsLabel">Problem ke baare mein batayein</label><textarea id="jobDetails" name="details" placeholder="Jaise: pankha nahi chal raha"></textarea></div>
+        </div>
+        <p class="modal-note" id="bookingPrivacyNote">Demo only: sirf service/date/time ka summary browser mein save hoga. Contact aur address save nahi honge; real worker assign nahi hota.</p>
+        <button class="primary-button" type="submit" id="submitBooking">Demo booking request bhejein</button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="locationBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
+      <div class="modal-head"><div><h2 id="locationTitle">Service location chunein</h2><p>Apna area set karein, taaki nearby services dikh sakein.</p></div><button class="close-button" type="button" id="closeLocation" aria-label="Band karein">×</button></div>
+      <form id="locationForm">
+        <div class="form-grid">
+          <div class="field full"><label for="locationArea">Shehar ya area</label><input id="locationArea" name="area" autocomplete="address-level2" required placeholder="Jaise: Gaya, Bodh Gaya"></div>
+          <div class="field full"><label for="locationPincode">Pincode (optional)</label><input id="locationPincode" name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit pincode"></div>
+        </div>
+        <button class="primary-button" type="submit" id="saveLocation">Is area ko set karein</button>
+      </form>
+      <div class="location-divider">ya</div>
+      <button class="secondary-button" type="button" id="useLocation"><span data-icon="pin"></span>Current location use karein</button>
+      <p class="location-help" id="locationHelp" aria-live="polite">GPS option browser ki location permission maangega. Exact address booking form mein dena hoga.</p>
+    </section>
+  </div>
+  <div class="auth-backdrop" id="authBackdrop" role="presentation">
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal-head"><div><h2 id="authTitle">KaamSetu mein sign in</h2><p id="authSubtitle">Booking ke liye apne account se sign in karein.</p></div><button class="close-button" type="button" id="closeAuth" aria-label="Band karein">×</button></div>
+      <form id="authForm">
+        <div id="authFields">
+          <div class="field"><label for="authEmail">Email</label><input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="aap@example.com"></div>
+          <div class="field"><label for="authPassword">Password</label><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Kam se kam 8 characters"></div>
+        </div>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        <div class="auth-actions"><button class="primary-button" type="submit" id="authSubmit">Sign in</button><button class="auth-switch" type="button" id="authSwitch">Naya account banayein</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="services-config.js"></script>
+  <script>
+    const iconPaths = {
+      all: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+      electrician: '<path d="m13 2-3 9h7l-6 11 1-8H6l7-12z"/>',
+      plumber: '<path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
+      fan: '<circle cx="12" cy="12" r="2"/><path d="M12 10c-1-4 1-7 4-7 2 0 2 3 0 5l-2 3M14 12c4-1 7 1 7 4 0 2-3 2-5 0l-3-2m-1 2c1 4-1 7-4 7-2 0-2-3 0-5l2-3m-2-1c-4 1-7-1-7-4 0-2 3-2 5 0l3 2"/>',
+      ac: '<path d="M12 2v20M4 6l16 12M20 6 4 18M8 3l4 3 4-3M8 21l4-3 4 3M3 9l5 1-1-5M21 15l-5-1 1 5M21 9l-5 1 1-5M3 15l5-1-1 5"/>',
+      carpenter: '<path d="m14 6 4-4 4 4-4 4"/><path d="m16 8-9 9"/><path d="m5 14 5 5-3 3-5-5z"/>',
+      cleaning: '<path d="m12 3 1.4 5.6L19 10l-5.6 1.4L12 17l-1.4-5.6L5 10l5.6-1.4z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/>',
+      pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+      user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+      check: '<path d="m5 12 4 4L19 6"/>',
+      star: '<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+      search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/>',
+      price: '<path d="M12 3v18m5-14H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+      support: '<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2z"/><path d="M17 19a5 5 0 0 1-5 3"/>',
+      appliance: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14m-10 4h.01M12 12h.01M9 17h6"/>',
+      home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10m-9 10v-6h4v6"/>',
+      spark: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+      mehndi: '<path d="M12 21c-4-3-7-7-7-11 0-3 2-5 5-5 1 0 2 .5 2 2-2 0-3 1-3 3 0 1 1 2 3 2 2-5 5-7 8-7-1 5-4 8-8 9v7z"/>',
+      makeup: '<path d="m4 20 5-1 10-10a3 3 0 0 0-4-4L5 15z"/><path d="m13 7 4 4M4 20l-1 1m12-16 2-2"/>',
+      photo: '<path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/>',
+      decor: '<path d="M12 3v18M5 6l14 12M19 6 5 18"/><circle cx="12" cy="12" r="3"/>',
+      food: '<path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c-2 3-3 7-3 11h6V3z"/>',
+      music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+      badge: '<path d="m12 3 2.2 1.3 2.6-.1 1.1 2.4 2.2 1.5-.6 2.5.6 2.5-2.2 1.5-1.1 2.4-2.6-.1L12 18l-2.2-1.3-2.6.1-1.1-2.4-2.2-1.5.6-2.5-.6-2.5 2.2-1.5 1.1-2.4 2.6.1z"/><path d="m9 10 2 2 4-4"/>',
+      partner: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-9h5m-2.5-2.5v5"/>',
+      booking: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4h2m-2 3h5"/>',
+      pest: '<path d="M8 8h8l2 3v5a6 6 0 0 1-12 0v-5z"/><path d="M9 8V5a3 3 0 0 1 6 0v3m-8 3-3-2m14 2 3-2m-14 6H3m18 0h-3m-7-3v4"/>',
+      painting: '<path d="M4 4h16v7H4z"/><path d="M8 11v4a3 3 0 0 0 6 0v-2h2v8"/>',
+      water: '<path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+      security: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
+      renovation: '<path d="m14 6 4-4 4 4-4 4"/><path d="m16 8-9 9"/><path d="m5 14 5 5-3 3-5-5z"/>',
+      moving: '<path d="M3 7h11v11H3z"/><path d="M14 11h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
+      garden: '<path d="M12 21v-9"/><path d="M12 13C5 13 4 8 4 5c5 0 8 2 8 8zm0 3c0-5 3-8 8-8 0 4-1 8-8 8z"/><path d="M7 21h10"/>',
+      laundry: '<path d="M5 3h14v18H5z"/><path d="M5 7h14"/><circle cx="12" cy="14" r="4"/><path d="M8 5h.01M11 5h.01"/>',
+      beauty: '<path d="M12 3c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>',
+      care: '<circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/><path d="m18 5 1.2 1.2L21 4.5"/>'
+    };
+    function iconSvg(name) {
+      const paths = iconPaths[name] || iconPaths.spark;
+      return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+    }
+    document.querySelectorAll("[data-icon]").forEach(element => {
+      element.innerHTML = iconSvg(element.dataset.icon);
+    });
+
+    const services = [
+      { id: "electrician", category: "electrical", name: "Electrician visit", icon: "electrician", description: "Switch, wiring, short circuit aur light repair", price: "₹149", unit: "visit charge", rating: "4.8", eta: "Aaj available" },
+      { id: "fan", category: "electrical", name: "Fan fitting & repair", icon: "fan", description: "Ceiling, table aur exhaust fan", price: "₹149", unit: "se shuru", rating: "4.8", eta: "Aaj available" },
+      { id: "light-fitting", category: "electrical", name: "Light, switch & socket fitting", icon: "electrician", description: "Nayi fitting, replacement aur repair", price: "₹149", unit: "se shuru", rating: "4.7", eta: "Aaj available" },
+      { id: "inverter", category: "electrical", name: "Inverter & UPS service", icon: "appliance", description: "Battery, wiring aur backup issue", price: "₹249", unit: "se shuru", rating: "4.6", eta: "Kal available" },
+      { id: "mcb-panel", category: "electrical", name: "Fuse, MCB & distribution board", icon: "electrician", description: "Fuse trip, MCB/RCCB aur panel check", price: "₹199", unit: "visit charge", rating: "4.7", eta: "Aaj available" },
+      { id: "earthing", category: "electrical", name: "Earthing & electrical safety check", icon: "security", description: "Earthing, voltage aur loose connection check", price: "₹249", unit: "visit charge", rating: "4.6", eta: "Schedule karein" },
+      { id: "doorbell", category: "electrical", name: "Doorbell & calling bell fitting", icon: "electrician", description: "Wired/wireless bell installation aur repair", price: "₹149", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "exhaust", category: "electrical", name: "Exhaust fan fitting", icon: "fan", description: "Kitchen aur bathroom exhaust fan", price: "₹199", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "chandelier", category: "electrical", name: "Chandelier & decorative light fitting", icon: "electrician", description: "Ceiling light installation aur replacement", price: "₹299", unit: "se shuru", rating: "4.7", eta: "Schedule karein" },
+      { id: "new-wiring", category: "electrical", name: "New wiring & electrical point", icon: "electrician", description: "Naya switchboard, socket ya appliance point", price: "Quote", unit: "site visit ke baad", rating: "4.6", eta: "Site visit" },
+      { id: "pump-wiring", category: "electrical", name: "Motor & pump wiring", icon: "electrician", description: "Water pump connection aur starter wiring", price: "₹249", unit: "se shuru", rating: "4.5", eta: "Aaj available" },
+      { id: "plumbing", category: "plumbing", name: "Nal aur pipe leak repair", icon: "plumber", description: "Tap, shower, sink aur pipe leakage", price: "₹129", unit: "visit charge", rating: "4.7", eta: "Aaj available" },
+      { id: "drain", category: "plumbing", name: "Drain & blockage cleaning", icon: "plumber", description: "Kitchen sink, floor drain aur pipeline", price: "₹199", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "bath-fitting", category: "plumbing", name: "Bathroom fitting", icon: "water", description: "Tap, shower, basin aur health faucet", price: "₹199", unit: "se shuru", rating: "4.7", eta: "Aaj available" },
+      { id: "toilet", category: "plumbing", name: "Toilet & flush repair", icon: "plumber", description: "Flush tank, seat aur leakage repair", price: "₹199", unit: "se shuru", rating: "4.6", eta: "Kal available" },
+      { id: "commode", category: "plumbing", name: "Commode installation & repair", icon: "plumber", description: "Commode fitting, seat aur flush connection", price: "₹299", unit: "se shuru", rating: "4.6", eta: "Schedule karein" },
+      { id: "tank-valve", category: "plumbing", name: "Water tank valve & float repair", icon: "water", description: "Tank overflow, ball valve aur inlet issue", price: "₹199", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "water-pump", category: "plumbing", name: "Water motor & pump installation", icon: "water", description: "Pump fitting, priming aur water flow issue", price: "₹299", unit: "visit charge", rating: "4.5", eta: "Schedule karein" },
+      { id: "water-pressure", category: "plumbing", name: "Low water pressure check", icon: "water", description: "Pipeline, valve aur pump pressure inspection", price: "₹199", unit: "visit charge", rating: "4.5", eta: "Aaj available" },
+      { id: "hidden-leak", category: "plumbing", name: "Concealed pipe leak inspection", icon: "plumber", description: "Wall/floor seepage aur hidden leakage check", price: "₹299", unit: "inspection", rating: "4.5", eta: "Schedule karein" },
+      { id: "new-pipeline", category: "plumbing", name: "New water pipeline fitting", icon: "plumber", description: "Kitchen, bathroom ya washing machine line", price: "Quote", unit: "site visit ke baad", rating: "4.5", eta: "Site visit" },
+      { id: "ac", category: "appliances", name: "AC service & repair", icon: "ac", description: "Service, cooling issue aur installation", price: "₹399", unit: "se shuru", rating: "4.6", eta: "Kal available" },
+      { id: "fridge", category: "appliances", name: "Fridge repair", icon: "appliance", description: "Cooling, noise aur general repair", price: "₹249", unit: "visit charge", rating: "4.6", eta: "Aaj available" },
+      { id: "washing-machine", category: "appliances", name: "Washing machine repair", icon: "appliance", description: "Drain, spin aur water-fill issue", price: "₹249", unit: "visit charge", rating: "4.7", eta: "Aaj available" },
+      { id: "geyser", category: "appliances", name: "Geyser repair & fitting", icon: "water", description: "Heating issue, installation aur servicing", price: "₹249", unit: "se shuru", rating: "4.6", eta: "Kal available" },
+      { id: "chimney", category: "appliances", name: "Chimney & hob service", icon: "appliance", description: "Kitchen chimney cleaning aur hob repair", price: "₹299", unit: "se shuru", rating: "4.5", eta: "Kal available" },
+      { id: "microwave", category: "appliances", name: "Microwave repair", icon: "appliance", description: "Heating, buttons aur door issue", price: "₹199", unit: "visit charge", rating: "4.6", eta: "Kal available" },
+      { id: "tv", category: "appliances", name: "TV installation & repair", icon: "appliance", description: "Wall mounting, setup aur basic repair", price: "₹299", unit: "se shuru", rating: "4.7", eta: "Aaj available" },
+      { id: "cooler", category: "appliances", name: "Air cooler service & repair", icon: "appliance", description: "Pump, motor, fan aur water leakage issue", price: "₹199", unit: "visit charge", rating: "4.5", eta: "Aaj available" },
+      { id: "dishwasher", category: "appliances", name: "Dishwasher repair", icon: "appliance", description: "Drain, water intake aur cleaning issue", price: "₹249", unit: "visit charge", rating: "4.5", eta: "Schedule karein" },
+      { id: "carpentry", category: "carpentry", name: "Furniture & carpenter work", icon: "carpenter", description: "Bed, table, shelf aur cupboard repair", price: "₹199", unit: "visit charge", rating: "4.7", eta: "Aaj available" },
+      { id: "door-lock", category: "carpentry", name: "Door, hinge & lock repair", icon: "security", description: "Door alignment, handle, latch aur lock", price: "₹199", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "drilling", category: "carpentry", name: "Drilling & wall mounting", icon: "carpenter", description: "TV, shelf, curtain rod aur frames", price: "₹149", unit: "se shuru", rating: "4.8", eta: "Aaj available" },
+      { id: "assembly", category: "carpentry", name: "Furniture assembly", icon: "carpenter", description: "Bed, wardrobe, desk aur flat-pack items", price: "₹299", unit: "se shuru", rating: "4.7", eta: "Kal available" },
+      { id: "curtain-rod", category: "carpentry", name: "Curtain rod & blind fitting", icon: "carpenter", description: "Curtain rod, blinds aur wall brackets", price: "₹149", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "furniture-polish", category: "carpentry", name: "Furniture polish & touch-up", icon: "carpenter", description: "Wood polish, scratches aur minor restoration", price: "Quote", unit: "inspection ke baad", rating: "4.5", eta: "Schedule karein" },
+      { id: "deep-clean", category: "cleaning", name: "Full home deep cleaning", icon: "cleaning", description: "Room, floor aur hard-to-reach areas", price: "₹999", unit: "se shuru", rating: "4.6", eta: "Kal available" },
+      { id: "kitchen-clean", category: "cleaning", name: "Kitchen deep cleaning", icon: "cleaning", description: "Chimney exterior, tiles, cabinets aur slab", price: "₹499", unit: "se shuru", rating: "4.7", eta: "Kal available" },
+      { id: "bathroom-clean", category: "cleaning", name: "Bathroom cleaning", icon: "cleaning", description: "Tiles, fittings, drain aur sanitization", price: "₹299", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "sofa-clean", category: "cleaning", name: "Sofa & mattress cleaning", icon: "cleaning", description: "Fabric vacuuming aur stain treatment", price: "₹599", unit: "se shuru", rating: "4.5", eta: "Kal available" },
+      { id: "laundry", category: "cleaning", name: "Laundry & ironing pickup", icon: "laundry", description: "Kapde dhulai, ironing aur pickup request", price: "₹99", unit: "se shuru", rating: "4.5", eta: "Kal available" },
+      { id: "carpet-clean", category: "cleaning", name: "Carpet & rug cleaning", icon: "cleaning", description: "Vacuum, stain treatment aur freshening", price: "₹299", unit: "se shuru", rating: "4.5", eta: "Kal available" },
+      { id: "move-clean", category: "cleaning", name: "Move-in / move-out cleaning", icon: "cleaning", description: "Khali ghar ki detailed cleaning", price: "₹999", unit: "se shuru", rating: "4.6", eta: "Schedule karein" },
+      { id: "pest-control", category: "pest", name: "Pest control", icon: "pest", description: "Cockroach, ant aur mosquito treatment", price: "₹499", unit: "se shuru", rating: "4.5", eta: "Kal available" },
+      { id: "termite", category: "pest", name: "Termite treatment", icon: "pest", description: "Inspection aur anti-termite treatment", price: "₹1499", unit: "se shuru", rating: "4.6", eta: "Schedule karein" },
+      { id: "bedbug", category: "pest", name: "Bedbug treatment", icon: "pest", description: "Bed, mattress aur room treatment", price: "₹699", unit: "se shuru", rating: "4.5", eta: "Schedule karein" },
+      { id: "rodent", category: "pest", name: "Rodent control", icon: "pest", description: "Rat inspection aur control service", price: "₹499", unit: "se shuru", rating: "4.5", eta: "Schedule karein" },
+      { id: "painting", category: "painting", name: "Wall painting & touch-up", icon: "painting", description: "Room painting, putty aur minor touch-up", price: "₹599", unit: "estimate se", rating: "4.6", eta: "Site visit" },
+      { id: "exterior-paint", category: "painting", name: "Exterior painting", icon: "painting", description: "Exterior wall coating aur repainting estimate", price: "Quote", unit: "site visit ke baad", rating: "4.5", eta: "Site visit" },
+      { id: "wallpaper", category: "painting", name: "Wallpaper & wall finish", icon: "painting", description: "Wallpaper fitting aur decorative finish", price: "Quote", unit: "site visit ke baad", rating: "4.5", eta: "Schedule karein" },
+      { id: "waterproofing", category: "painting", name: "Waterproofing & seepage repair", icon: "water", description: "Bathroom, terrace aur damp wall check", price: "₹899", unit: "estimate se", rating: "4.5", eta: "Site visit" },
+      { id: "false-ceiling", category: "interior", name: "False ceiling installation", icon: "painting", description: "Gypsum, POP ceiling aur light cut-outs", price: "Quote", unit: "site visit ke baad", rating: "4.7", eta: "Site visit" },
+      { id: "pop-design", category: "interior", name: "POP design & wall moulding", icon: "painting", description: "Ceiling borders, cornice aur decorative work", price: "Quote", unit: "site visit ke baad", rating: "4.6", eta: "Site visit" },
+      { id: "partition", category: "interior", name: "Gypsum board partition", icon: "renovation", description: "Room divider, wall panel aur partition fitting", price: "Quote", unit: "site visit ke baad", rating: "4.5", eta: "Site visit" },
+      { id: "modular-kitchen", category: "interior", name: "Modular kitchen & wardrobe", icon: "carpenter", description: "Design, fitting aur cabinet installation", price: "Quote", unit: "site visit ke baad", rating: "4.6", eta: "Site visit" },
+      { id: "flooring", category: "interior", name: "Flooring & tile installation", icon: "renovation", description: "Tiles, flooring replacement aur grout repair", price: "Quote", unit: "site visit ke baad", rating: "4.6", eta: "Site visit" },
+      { id: "interior", category: "interior", name: "Interior work consultation", icon: "painting", description: "Room makeover, layout aur finishing work", price: "Site visit", unit: "book karein", rating: "4.5", eta: "Schedule karein" },
+      { id: "ro", category: "water", name: "RO & water purifier service", icon: "water", description: "Filter change, service aur installation", price: "₹199", unit: "se shuru", rating: "4.6", eta: "Aaj available" },
+      { id: "tank-clean", category: "water", name: "Water tank cleaning", icon: "water", description: "Overhead aur underground tank safai", price: "₹799", unit: "se shuru", rating: "4.5", eta: "Schedule karein" },
+      { id: "cctv", category: "security", name: "CCTV installation", icon: "security", description: "Camera fitting, setup aur basic check", price: "₹499", unit: "visit charge", rating: "4.6", eta: "Schedule karein" },
+      { id: "wifi", category: "security", name: "Wi-Fi & router setup", icon: "security", description: "Router setup, coverage aur connection issue", price: "₹199", unit: "visit charge", rating: "4.5", eta: "Aaj available" },
+      { id: "video-doorbell", category: "security", name: "Video doorbell & smart lock", icon: "security", description: "Door access device fitting aur setup", price: "₹299", unit: "visit charge", rating: "4.5", eta: "Schedule karein" },
+      { id: "smart-home", category: "security", name: "Smart home device setup", icon: "security", description: "Smart switches, sensors aur home automation", price: "₹299", unit: "visit charge", rating: "4.5", eta: "Schedule karein" },
+      { id: "masonry", category: "renovation", name: "Mason & plaster repair", icon: "renovation", description: "Brickwork, plaster aur chhoti civil repair", price: "₹299", unit: "visit charge", rating: "4.5", eta: "Site visit" },
+      { id: "brickwork", category: "renovation", name: "Brickwork & wall construction", icon: "renovation", description: "Minor wall, opening aur brickwork contract", price: "Quote", unit: "site visit ke baad", rating: "4.5", eta: "Site visit" },
+      { id: "marble-granite", category: "renovation", name: "Marble & granite fitting", icon: "renovation", description: "Kitchen counter, floor aur stone fitting", price: "Quote", unit: "site visit ke baad", rating: "4.5", eta: "Site visit" },
+      { id: "tile-repair", category: "renovation", name: "Tile & grout repair", icon: "renovation", description: "Loose tiles, regrouting aur floor repair", price: "₹299", unit: "visit charge", rating: "4.5", eta: "Site visit" },
+      { id: "bathroom-renovation", category: "renovation", name: "Bathroom renovation", icon: "plumber", description: "Fittings, tiles aur plumbing ka project quote", price: "Quote", unit: "site visit ke baad", rating: "4.5", eta: "Site visit" },
+      { id: "welding", category: "renovation", name: "Welding, grill & fabrication", icon: "renovation", description: "Gate, railing aur metal fitting work", price: "₹299", unit: "visit charge", rating: "4.5", eta: "Site visit" },
+      { id: "home-contract", category: "renovation", name: "Home renovation contract", icon: "partner", description: "Multiple kaam ke liye survey aur project quote", price: "Quote", unit: "site visit ke baad", rating: "4.6", eta: "Site visit" },
+      { id: "home-cook", category: "household-help", name: "Home cook", icon: "food", description: "Rozana ya event ke liye ghar par cooking help", price: "Quote", unit: "schedule ke hisaab se", rating: "4.6", eta: "Schedule karein" },
+      { id: "house-help", category: "household-help", name: "House-help / maid", icon: "care", description: "Ghar ke daily kaam ke liye verified helper", price: "Quote", unit: "schedule ke hisaab se", rating: "4.5", eta: "Schedule karein" },
+      { id: "babysitter", category: "household-help", name: "Babysitter", icon: "care", description: "Bachchon ki dekhbhal ke liye helper request", price: "Quote", unit: "schedule ke hisaab se", rating: "4.5", eta: "Schedule karein" },
+      { id: "senior-assist", category: "household-help", name: "Senior-citizen assistance", icon: "care", description: "Ghar par daily assistance ke liye helper", price: "Quote", unit: "schedule ke hisaab se", rating: "4.5", eta: "Schedule karein" },
+      { id: "movers", category: "moving", name: "Packers & movers", icon: "moving", description: "Ghar shifting ke liye survey aur quote", price: "Quote", unit: "request karein", rating: "4.5", eta: "Schedule karein" },
+      { id: "garden", category: "garden", name: "Gardening & plant care", icon: "garden", description: "Plant trimming, repotting aur garden upkeep", price: "₹399", unit: "se shuru", rating: "4.6", eta: "Kal available" },
+      { id: "home-beauty", category: "beauty", name: "Salon & grooming at home", icon: "beauty", description: "Ghar par salon service booking", price: "₹299", unit: "se shuru", rating: "4.7", eta: "Schedule karein" }
+    ];
+    let displayServices = services;
+    const categories = [
+      { id: "all", name: "Sabhi kaam", icon: "all" },
+      { id: "electrical", name: "Electrician", icon: "electrician" },
+      { id: "plumbing", name: "Plumbing", icon: "plumber" },
+      { id: "appliances", name: "AC & appliances", icon: "appliance" },
+      { id: "carpentry", name: "Carpentry", icon: "carpenter" },
+      { id: "cleaning", name: "Cleaning & laundry", icon: "cleaning" },
+      { id: "pest", name: "Pest control", icon: "pest" },
+      { id: "painting", name: "Painting & repair", icon: "painting" },
+      { id: "interior", name: "Interior & ceiling", icon: "painting" },
+      { id: "water", name: "Water services", icon: "water" },
+      { id: "security", name: "CCTV & Wi-Fi", icon: "security" },
+      { id: "renovation", name: "Masonry & renovation", icon: "renovation" },
+      { id: "moving", name: "Home shifting", icon: "moving" },
+      { id: "garden", name: "Garden care", icon: "garden" },
+      { id: "household-help", name: "Ghar ki help", icon: "care" },
+      { id: "beauty", name: "Salon at home", icon: "beauty" }
+    ];
+    let displayCategories = categories;
+    const backendConfig = window.KAAMSETU_CONFIG || {};
+    const backendReady = Boolean(
+      backendConfig.apiBaseUrl &&
+      backendConfig.supabaseUrl &&
+      backendConfig.supabaseAnonKey &&
+      !backendConfig.supabaseUrl.includes("your-project-ref")
+    );
+    const apiBaseUrl = String(backendConfig.apiBaseUrl || "").replace(/\/+$/, "");
+    const supabaseUrl = String(backendConfig.supabaseUrl || "").replace(/\/+$/, "");
+    const categoryGrid = document.getElementById("categoryGrid");
+    const serviceGrid = document.getElementById("serviceGrid");
+    const modal = document.getElementById("modalBackdrop");
+    const locationModal = document.getElementById("locationBackdrop");
+    const form = document.getElementById("bookingForm");
+    const locationForm = document.getElementById("locationForm");
+    const useLocationButton = document.getElementById("useLocation");
+    let selectedService = null;
+    let selectedLocation = null;
+    let activeCategory = "all";
+    let eventMode = false;
+    let toastTimer;
+    let authSession = null;
+    let authMode = "login";
+    let pendingBookingAfterLogin = false;
+    let apiBookings = [];
+    let catalogLoadError = false;
+    const bookingStorageKey = "kaamsetu-demo-bookings-v1";
+    let demoBookings = [];
+
+    function renderCategories() {
+      const buttons = displayCategories.map(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "category";
+        button.dataset.category = category.id;
+        button.setAttribute("aria-pressed", activeCategory === category.id ? "true" : "false");
+        const icon = document.createElement("span");
+        icon.className = "category-icon";
+        icon.innerHTML = iconSvg(category.icon);
+        const name = document.createElement("span");
+        name.textContent = category.name;
+        button.append(icon, name);
+        return button;
+      });
+      categoryGrid.replaceChildren(...buttons);
+    }
+
+    function renderServices() {
+      const query = document.getElementById("searchInput").value.trim().toLocaleLowerCase("hi");
+      if (backendReady && catalogLoadError) {
+        serviceGrid.innerHTML = `<div class="empty-state">Services abhi load nahi ho paayi. Dobara page reload karein.</div>`;
+        return;
+      }
+      const matches = displayServices.filter(service => {
+        const categoryMatch = service.category !== "events" &&
+          (activeCategory === "all" || service.category === activeCategory);
+        const textMatch = `${service.name} ${service.description}`.toLocaleLowerCase("hi").includes(query);
+        return categoryMatch && textMatch;
+      });
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Is search ke liye service nahi mili. Dusra naam try karein.";
+        serviceGrid.replaceChildren(empty);
+      } else {
+        const cards = matches.map(service => {
+          const article = document.createElement("article");
+          article.className = "service-card";
+          const top = document.createElement("div");
+          top.className = "service-card-top";
+          const symbol = document.createElement("span");
+          symbol.className = "service-symbol";
+          symbol.innerHTML = iconSvg(service.icon);
+          top.append(symbol);
+          if (service.rating) {
+            const rating = document.createElement("span");
+            rating.className = "rating";
+            rating.textContent = `★ ${service.rating}`;
+            top.append(rating);
+          }
+          const title = document.createElement("h3");
+          title.textContent = service.name;
+          const description = document.createElement("p");
+          description.textContent = service.description;
+          const bottom = document.createElement("div");
+          bottom.className = "service-bottom";
+          const price = document.createElement("span");
+          price.className = "price";
+          price.textContent = service.unit ? `${service.price} ${service.unit}` : service.price;
+          const book = document.createElement("button");
+          book.type = "button";
+          book.className = "book-button";
+          book.dataset.book = service.id;
+          book.textContent = "Book karein";
+          bottom.append(price, book);
+          const availability = document.createElement("p");
+          availability.className = "availability";
+          const availabilityIcon = document.createElement("span");
+          availabilityIcon.innerHTML = iconSvg("check");
+          availability.append(availabilityIcon, document.createTextNode(
+            backendReady ? "Provider confirmation ke baad final estimate" : `${service.eta} · Verified provider`
+          ));
+          article.append(top, title, description, bottom, availability);
+          return article;
+        });
+        serviceGrid.replaceChildren(...cards);
+      }
+      document.getElementById("serviceTitle").textContent = activeCategory === "all" ? "Ghar ki saari services" : `${displayCategories.find(item => item.id === activeCategory)?.name || "Service"} services`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function syncModalState() {
+      document.body.style.overflow =
+        modal.classList.contains("open") ||
+        locationModal.classList.contains("open") ||
+        document.getElementById("authBackdrop").classList.contains("open")
+          ? "hidden"
+          : "";
+    }
+
+    function saveAuthSession(session) {
+      authSession = session;
+      try {
+        if (session) sessionStorage.setItem("kaamsetu-auth-session-v1", JSON.stringify(session));
+        else sessionStorage.removeItem("kaamsetu-auth-session-v1");
+      } catch (error) {
+        console.error("Could not save the sign-in session in this browser tab.", error);
+        authSession = null;
+        throw new Error("Sign-in session is unavailable in this browser tab.");
+      }
+      updateAuthUI();
+    }
+
+    function restoreAuthSession() {
+      if (!backendReady) return;
+      try {
+        const stored = sessionStorage.getItem("kaamsetu-auth-session-v1");
+        if (!stored) return;
+        const parsed = JSON.parse(stored);
+        if (
+          !parsed ||
+          typeof parsed.access_token !== "string" ||
+          typeof parsed.refresh_token !== "string" ||
+          typeof parsed.expires_at !== "number" ||
+          !parsed.user ||
+          typeof parsed.user.id !== "string"
+        ) {
+          throw new Error("Stored sign-in session has an unexpected format.");
+        }
+        authSession = parsed;
+      } catch (error) {
+        console.error("Could not restore the sign-in session from this browser tab.", error);
+        sessionStorage.removeItem("kaamsetu-auth-session-v1");
+        showToast("Sign-in session restore nahi hui. Dobara sign in karein.");
+      }
+    }
+
+    function updateAuthUI() {
+      const label = document.getElementById("demoLabel");
+      const email = authSession?.user?.email;
+      label.textContent = backendReady ? (email ? "Signed in" : "Live API") : "Demo";
+      document.getElementById("eventDescription").textContent = backendReady
+        ? "Event vendor aur budget ki request database mein save hogi. Vendor sign-up aur approval ke baad hi request accept kar sakta hai."
+        : "Mehndi, makeup, photo-video, decoration aur catering ke liye apni requirement bhejein. Yeh demo request hai; vendor abhi assign nahi hota.";
+      document.getElementById("workerNoteText").textContent = backendReady
+        ? "Open jobs mein customer ka exact address, phone aur private notes chhupe rehte hain; yeh details sirf assigned partner ko dikhengi."
+        : "Yahan sirf demo request summary dikhegi; customer ka phone aur address browser mein save nahi hoga.";
+      document.getElementById("authFields").hidden = Boolean(authSession);
+      document.getElementById("authSwitch").hidden = Boolean(authSession);
+      document.getElementById("authSubmit").textContent = authSession ? "Sign out" : authMode === "signup" ? "Account banayein" : "Sign in";
+      document.getElementById("authTitle").textContent = authSession ? "Aap signed in hain" : authMode === "signup" ? "Naya account banayein" : "KaamSetu mein sign in";
+      document.getElementById("authSubtitle").textContent = authSession
+        ? email || "Account connected"
+        : authMode === "signup"
+          ? "Email aur password se account banayein."
+          : "Booking ke liye apne account se sign in karein.";
+      document.getElementById("authSwitch").textContent = authMode === "signup"
+        ? "Pehle se account hai? Sign in karein"
+        : "Naya account banayein";
+      document.getElementById("accountNav").setAttribute("aria-label", email ? `Profile: ${email}` : "Profile");
+      document.getElementById("workerAccessNote").hidden = !backendReady || Boolean(authSession);
+    }
+
+    function openAuthModal() {
+      if (!backendReady) {
+        showToast("Live API jodne ke liye services-config.js mein Supabase aur API URL set karein.");
+        return;
+      }
+      document.getElementById("authMessage").textContent = "";
+      updateAuthUI();
+      document.getElementById("authBackdrop").classList.add("open");
+      syncModalState();
+      if (!authSession) document.getElementById("authEmail").focus();
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authBackdrop").classList.remove("open");
+      syncModalState();
+    }
+
+    async function readJsonResponse(response) {
+      const raw = await response.text();
+      let payload = null;
+      if (raw) {
+        try {
+          payload = JSON.parse(raw);
+        } catch {
+          payload = { message: raw };
+        }
+      }
+      if (!response.ok) {
+        const message = payload?.detail || payload?.msg || payload?.message || payload?.error_description || payload?.error;
+        const error = new Error(typeof message === "string" ? message : `Request failed (${response.status}).`);
+        error.status = response.status;
+        throw error;
+      }
+      return payload;
+    }
+
+    async function supabaseAuthRequest(path, body, accessToken) {
+      const headers = {
+        apikey: backendConfig.supabaseAnonKey,
+        "Content-Type": "application/json"
+      };
+      if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+      const response = await fetch(`${supabaseUrl}/auth/v1/${path}`, {
+        method: "POST",
+        headers,
+        ...(body === null ? {} : { body: JSON.stringify(body) })
+      });
+      return readJsonResponse(response);
+    }
+
+    function makeAuthSession(payload) {
+      if (!payload?.access_token || !payload?.refresh_token || !payload?.user?.id) return null;
+      return {
+        access_token: payload.access_token,
+        refresh_token: payload.refresh_token,
+        expires_at: Math.floor(Date.now() / 1000) + Number(payload.expires_in || 3600),
+        user: payload.user
+      };
+    }
+
+    async function refreshAuthSession() {
+      if (!authSession?.refresh_token) return false;
+      try {
+        const payload = await supabaseAuthRequest(
+          "token?grant_type=refresh_token",
+          { refresh_token: authSession.refresh_token }
+        );
+        const refreshed = makeAuthSession(payload);
+        if (!refreshed) throw new Error("Supabase did not return a valid refreshed session.");
+        saveAuthSession(refreshed);
+        return true;
+      } catch (error) {
+        console.error("Could not refresh the sign-in session.", error);
+        saveAuthSession(null);
+        return false;
+      }
+    }
+
+    async function currentAccessToken() {
+      if (!authSession) throw new Error("Sign in before using bookings.");
+      if (authSession.expires_at <= Math.floor(Date.now() / 1000) + 30) {
+        if (!(await refreshAuthSession())) throw new Error("Your session expired. Sign in again.");
+      }
+      return authSession.access_token;
+    }
+
+    async function apiRequest(path, options = {}) {
+      const token = options.auth === false ? null : await currentAccessToken();
+      const send = async accessToken => {
+        const headers = { Accept: "application/json" };
+        if (options.body !== undefined) headers["Content-Type"] = "application/json";
+        if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+        const response = await fetch(`${apiBaseUrl}${path}`, {
+          method: options.method || "GET",
+          headers,
+          ...(options.body === undefined ? {} : { body: JSON.stringify(options.body) })
+        });
+        return readJsonResponse(response);
+      };
+
+      try {
+        return await send(token);
+      } catch (error) {
+        if (!(error instanceof Error) || error.status !== 401 || options.auth === false) throw error;
+        if (!(await refreshAuthSession())) throw new Error("Session expire ho gayi. Dobara sign in karein.");
+        return send(authSession.access_token);
+      }
+    }
+
+    async function loadBackendCatalog() {
+      try {
+        const [categoryRows, serviceRows] = await Promise.all([
+          apiRequest("/v1/service-categories", { auth: false }),
+          apiRequest("/v1/services", { auth: false })
+        ]);
+        displayCategories = [
+          { id: "all", name: "Sabhi kaam", icon: "all" },
+          ...categoryRows.filter(category => category.id !== "events")
+        ];
+        displayServices = serviceRows.map(service => ({
+          id: service.id,
+          category: service.category_id,
+          name: service.name,
+          icon: service.icon,
+          description: service.description,
+          price: service.starting_price_paise === null
+            ? "Quote"
+            : `₹${Math.round(service.starting_price_paise / 100)}`,
+          unit: service.pricing_model === "fixed" ? "" : "estimate ke baad",
+          rating: "",
+          eta: "Schedule karein"
+        }));
+        catalogLoadError = false;
+        renderCategories();
+        renderServices();
+      } catch (error) {
+        console.error("Could not load the service catalog from the API.", error);
+        catalogLoadError = true;
+        renderServices();
+        showToast(`Services load nahi hui: ${error.message}`);
+      }
+    }
+
+    function toRecordCardData(booking) {
+      const service = displayServices.find(item => item.id === booking.service_id);
+      const timeLabels = {
+        morning: "Subah (9–12)",
+        afternoon: "Dopahar (12–3)",
+        evening: "Shaam (3–6)"
+      };
+      return {
+        id: booking.id,
+        type: booking.booking_type || (service?.category === "events" ? "event" : "home"),
+        serviceName: service?.name || "Booked service",
+        date: booking.scheduled_date,
+        time: timeLabels[booking.time_slot] || booking.time_slot,
+        budget: booking.budget || "",
+        status: booking.status
+      };
+    }
+
+    function providerRoles() {
+      const roles = authSession?.user?.app_metadata?.roles;
+      return Array.isArray(roles) ? roles : [];
+    }
+
+    function isDemoBooking(value) {
+      return value &&
+        typeof value.id === "string" &&
+        typeof value.serviceName === "string" &&
+        (value.type === "home" || value.type === "event") &&
+        typeof value.date === "string" &&
+        typeof value.time === "string" &&
+        (value.budget === "" || typeof value.budget === "string") &&
+        ["requested", "accepted", "in_progress", "completed", "cancelled"].includes(value.status);
+    }
+
+    function loadDemoBookings() {
+      try {
+        const stored = localStorage.getItem(bookingStorageKey);
+        if (!stored) return [];
+        const parsed = JSON.parse(stored);
+        if (!Array.isArray(parsed) || !parsed.every(isDemoBooking)) {
+          throw new Error("Saved demo booking data has an unexpected format.");
+        }
+        return parsed;
+      } catch (error) {
+        console.error("Could not load demo bookings from browser storage.", error);
+        showToast("Saved demo bookings nahi padh paaye. Browser storage check karein.");
+        return [];
+      }
+    }
+
+    function saveDemoBookings(bookings) {
+      try {
+        localStorage.setItem(bookingStorageKey, JSON.stringify(bookings));
+        return true;
+      } catch (error) {
+        console.error("Could not save demo booking to browser storage.", error);
+        showToast("Booking browser mein save nahi ho saki. Storage permission check karein.");
+        return false;
+      }
+    }
+
+    function bookingStatusLabel(status) {
+      const labels = {
+        requested: "Request bheji gayi",
+        accepted: "Partner ne accept ki",
+        in_progress: "Kaam chal raha hai",
+        completed: "Kaam complete",
+        cancelled: "Request cancel ho gayi"
+      };
+      return labels[status] || "Status unavailable";
+    }
+
+    function createRecordCard(booking, showAcceptButton) {
+      const article = document.createElement("article");
+      article.className = "record-card";
+
+      const main = document.createElement("div");
+      main.className = "record-main";
+      const icon = document.createElement("span");
+      icon.className = "record-icon";
+      icon.innerHTML = iconSvg(booking.type === "event" ? "spark" : "booking");
+
+      const copy = document.createElement("div");
+      copy.className = "record-copy";
+      const title = document.createElement("h3");
+      title.textContent = booking.serviceName;
+      const details = document.createElement("p");
+      details.textContent = [booking.date, booking.time, booking.budget].filter(Boolean).join(" · ");
+      copy.append(title, details);
+      main.append(icon, copy);
+
+      const actions = document.createElement("div");
+      actions.className = "record-actions";
+      const status = document.createElement("span");
+      status.className = "status-pill";
+      status.classList.add(`status-${booking.status.replace("_", "-")}`);
+      status.textContent = bookingStatusLabel(booking.status);
+      actions.append(status);
+      const partnerActions = {
+        requested: { status: "accepted", label: "Accept karein" },
+        accepted: { status: "in_progress", label: "Kaam shuru karein" },
+        in_progress: { status: "completed", label: "Kaam complete karein" }
+      };
+      if (showAcceptButton && partnerActions[booking.status]) {
+        const accept = document.createElement("button");
+        accept.type = "button";
+        accept.className = "accept-button";
+        accept.dataset.nextStatus = partnerActions[booking.status].status;
+        accept.dataset.bookingId = booking.id;
+        accept.textContent = partnerActions[booking.status].label;
+        actions.append(accept);
+      }
+      if (!showAcceptButton && ["requested", "accepted"].includes(booking.status)) {
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.className = "cancel-button";
+        cancel.dataset.cancel = booking.id;
+        cancel.textContent = "Cancel request";
+        actions.append(cancel);
+      }
+      article.append(main, actions);
+      return article;
+    }
+
+    async function renderBookings() {
+      const list = document.getElementById("bookingList");
+      if (backendReady) {
+        if (!authSession) {
+          list.innerHTML = '<div class="empty-state">Apni bookings dekhne ke liye sign in karein.<br><button class="primary-button" type="button" data-sign-in>Sign in</button></div>';
+          return;
+        }
+        list.innerHTML = '<div class="empty-state">Bookings load ho rahi hain...</div>';
+        try {
+          apiBookings = await apiRequest("/v1/bookings");
+          if (!apiBookings.length) {
+            list.innerHTML = '<div class="empty-state">Abhi koi booking nahi hai. Home se service chunein aur request bhejein.</div>';
+            return;
+          }
+          list.replaceChildren(...apiBookings.map(booking => createRecordCard(toRecordCardData(booking), false)));
+        } catch (error) {
+          console.error("Could not load customer bookings.", error);
+          list.innerHTML = '<div class="empty-state">Bookings load nahi ho paayi. Dobara try karein.</div>';
+          showToast(`Bookings load nahi hui: ${error.message}`);
+        }
+        return;
+      }
+      if (!demoBookings.length) {
+        list.innerHTML = '<div class="empty-state">Abhi koi booking nahi hai. Home se service chunein aur request bhejein.</div>';
+        return;
+      }
+      list.replaceChildren(...demoBookings.map(booking => createRecordCard(booking, false)));
+    }
+
+    async function renderWorkerRequests() {
+      const list = document.getElementById("workerRequests");
+      if (backendReady) {
+        if (!authSession || !providerRoles().includes("KaamSetuProvider")) {
+          document.getElementById("workerAccessNote").hidden = false;
+          list.innerHTML = `<div class="empty-state">${authSession ? "Is account ko partner role nahi mila hai. Admin se KaamSetuProvider role assign karwayein." : 'Partner requests ke liye sign in karein.<br><button class="primary-button" type="button" data-sign-in>Sign in</button>'}</div>`;
+          return;
+        }
+        document.getElementById("workerAccessNote").hidden = true;
+        list.innerHTML = '<div class="empty-state">Partner requests load ho rahi hain...</div>';
+        try {
+          const [available, assigned] = await Promise.all([
+            apiRequest("/v1/providers/me/bookings/available"),
+            apiRequest("/v1/providers/me/bookings")
+          ]);
+          const records = [
+            ...available.map(toRecordCardData),
+            ...assigned.map(toRecordCardData)
+          ];
+          if (!records.length) {
+            list.innerHTML = '<div class="empty-state">Abhi aapke pincode aur skills se match hota kaam nahi hai.</div>';
+            return;
+          }
+          list.replaceChildren(...records.map(booking => createRecordCard(booking, true)));
+        } catch (error) {
+          console.error("Could not load partner bookings.", error);
+          list.innerHTML = '<div class="empty-state">Requests load nahi hui. Partner approval ya service-area settings check karein.</div>';
+          showToast(`Partner requests load nahi hui: ${error.message}`);
+        }
+        return;
+      }
+      if (!demoBookings.length) {
+        list.innerHTML = '<div class="empty-state">Abhi partner ke liye koi demo request nahi aayi.</div>';
+        return;
+      }
+      list.replaceChildren(...demoBookings.map(booking => createRecordCard(booking, true)));
+    }
+
+    function showLatestBooking() {
+      const latest = backendReady
+        ? (apiBookings[0] ? toRecordCardData(apiBookings[0]) : null)
+        : demoBookings[0];
+      if (!latest) return;
+      document.getElementById("bookingTitle").textContent = `${latest.serviceName} request`;
+      document.getElementById("bookingDetails").textContent = [latest.date, latest.time, latest.budget].filter(Boolean).join(" · ");
+      document.getElementById("bookingStatus").textContent = bookingStatusLabel(latest.status);
+      document.getElementById("bookingCard").classList.add("visible");
+    }
+
+    function setMainView(view) {
+      document.querySelectorAll("[data-page-view]").forEach(section => {
+        section.hidden = section.dataset.pageView !== view;
+      });
+      document.querySelectorAll(".tab").forEach(tab => {
+        const active = tab.dataset.view === view;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".bottom-nav [data-nav]").forEach(button => {
+        button.classList.toggle("active", button.dataset.nav === view);
+      });
+      if (view === "bookings") renderBookings();
+      if (view === "worker") renderWorkerRequests();
+      if (view === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.querySelector(`[data-page-view="${view}"]`).scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openBooking(service, isEvent) {
+      selectedService = service;
+      eventMode = isEvent;
+      document.getElementById("modalTitle").textContent = isEvent ? "Event quote request" : `${service.name} booking`;
+      document.getElementById("modalSubtitle").textContent = isEvent ? "Event details share karein; vendors quote denge" : `${service.price} ${service.unit} · ${service.eta}`;
+      document.getElementById("dateLabel").textContent = isEvent ? "Event ki date" : "Kaam ki date";
+      document.getElementById("detailsLabel").textContent = isEvent ? "Event ki details" : "Problem ke baare mein batayein";
+      document.getElementById("jobDetails").placeholder = isEvent ? "Event type, guest count, kaunsi services chahiye" : "Jaise: pankha nahi chal raha";
+      document.getElementById("budgetField").hidden = !isEvent;
+      const addressInput = document.getElementById("serviceAddress");
+      const addressHint = document.getElementById("serviceAddressHint");
+      if (selectedLocation?.type === "area" && !addressInput.value) addressInput.value = selectedLocation.label;
+      const cityInput = document.getElementById("serviceCity");
+      const pincodeInput = document.getElementById("servicePincode");
+      if (selectedLocation?.type === "area") {
+        if (!cityInput.value) cityInput.value = selectedLocation.area;
+        if (!pincodeInput.value && selectedLocation.pincode) pincodeInput.value = selectedLocation.pincode;
+      }
+      addressHint.textContent = selectedLocation?.type === "gps"
+        ? "GPS pin is demo mein select hai; ghar number, gali aur landmark bhi likhein."
+        : selectedLocation?.type === "area"
+          ? `Area set hai (${selectedLocation.label}); ghar number, gali aur landmark add karein.`
+          : "Ghar number, gali aur landmark likhein.";
+      document.getElementById("submitBooking").textContent = isEvent ? "Quote request bhejein" : "Booking request bhejein";
+      document.getElementById("bookingPrivacyNote").textContent = backendReady
+        ? "Contact aur address booking ke saath secure API par save honge; is browser ke booking storage mein nahi."
+        : "Demo only: sirf service/date/time ka summary browser mein save hoga. Contact aur address save nahi honge; real worker assign nahi hota.";
+      modal.classList.add("open");
+      syncModalState();
+      document.getElementById("customerName").focus();
+    }
+
+    function closeBooking() {
+      modal.classList.remove("open");
+      syncModalState();
+    }
+
+    function openLocationPicker() {
+      locationModal.classList.add("open");
+      syncModalState();
+      document.getElementById("locationArea").focus();
+    }
+
+    function closeLocationPicker() {
+      locationModal.classList.remove("open");
+      syncModalState();
+    }
+
+    categoryGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderCategories();
+      renderServices();
+    });
+
+    serviceGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-book]");
+      if (button) {
+        const service = displayServices.find(item => item.id === button.dataset.book);
+        if (service) openBooking(service, false);
+      }
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => setMainView(tab.dataset.view)));
+
+    document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click", () => {
+      setMainView(button.dataset.nav);
+    }));
+
+    document.getElementById("searchInput").addEventListener("input", () => {
+      activeCategory = "all";
+      renderCategories();
+      renderServices();
+    });
+    document.getElementById("clearFilter").addEventListener("click", () => {
+      activeCategory = "all";
+      document.getElementById("searchInput").value = "";
+      renderCategories();
+      renderServices();
+    });
+    document.getElementById("eventQuote").addEventListener("click", () => openBooking({ id: "event-quote", name: "Shaadi & Event", price: "Quote", unit: "provider se", eta: "Schedule karein" }, true));
+    document.getElementById("heroBrowse").addEventListener("click", () => document.querySelector(".section-head").scrollIntoView({ behavior: "smooth", block: "start" }));
+    document.getElementById("homeLink").addEventListener("click", event => {
+      event.preventDefault();
+      setMainView("home");
+    });
+    document.getElementById("eventsLink").addEventListener("click", event => {
+      event.preventDefault();
+      setMainView("events");
+    });
+    document.getElementById("bookingsLink").addEventListener("click", event => {
+      event.preventDefault();
+      setMainView("bookings");
+    });
+    document.getElementById("addressButton").addEventListener("click", openLocationPicker);
+    locationForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!locationForm.reportValidity()) return;
+      const data = new FormData(locationForm);
+      const area = String(data.get("area")).trim();
+      const pincode = String(data.get("pincode") || "").trim();
+      const label = pincode ? `${area} · ${pincode}` : area;
+      selectedLocation = { type: "area", area, pincode, label };
+      document.getElementById("addressLabel").textContent = label;
+      document.getElementById("locationHelp").textContent = `${label} set hai. Booking mein ghar ka poora address bhi likhein.`;
+      closeLocationPicker();
+      showToast("Service area set ho gaya.");
+    });
+    useLocationButton.addEventListener("click", () => {
+      const help = document.getElementById("locationHelp");
+      if (!navigator.geolocation) {
+        help.textContent = "Is browser mein GPS location available nahi. Area manually enter karein.";
+        return;
+      }
+      useLocationButton.disabled = true;
+      help.textContent = "Current location dhoond rahe hain...";
+      navigator.geolocation.getCurrentPosition(position => {
+        selectedLocation = {
+          type: "gps",
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude
+        };
+        document.getElementById("addressLabel").textContent = "Current location";
+        help.textContent = "GPS pin select hai. Booking form mein ghar number aur landmark likhein.";
+        useLocationButton.disabled = false;
+        closeLocationPicker();
+        showToast("Current location select hui. Exact address booking form mein bharein.");
+      }, error => {
+        const messages = {
+          1: "Location permission nahi mili. Browser settings mein allow karein ya area manually dalein.",
+          2: "Location mil nahi paayi. GPS/network check karein ya area manually dalein.",
+          3: "Location request time out hui. Dobara try karein ya area manually dalein."
+        };
+        help.textContent = messages[error.code] || "Location mil nahi paayi. Area manually dalein.";
+        useLocationButton.disabled = false;
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 });
+    });
+    document.getElementById("workerLink").addEventListener("click", event => {
+      event.preventDefault();
+      setMainView("worker");
+    });
+    document.getElementById("workerRequests").addEventListener("click", async event => {
+      if (event.target.closest("[data-sign-in]")) {
+        openAuthModal();
+        return;
+      }
+      const button = event.target.closest("[data-next-status]");
+      if (!button) return;
+      const transitions = { requested: "accepted", accepted: "in_progress", in_progress: "completed" };
+      if (backendReady) {
+        if (!Object.values(transitions).includes(button.dataset.nextStatus)) return;
+        const action = {
+          accepted: "accept",
+          in_progress: "start",
+          completed: "complete"
+        }[button.dataset.nextStatus];
+        if (!action) return;
+        try {
+          await apiRequest(`/v1/providers/me/bookings/${encodeURIComponent(button.dataset.bookingId)}/${action}`, { method: "POST" });
+          await Promise.all([renderWorkerRequests(), renderBookings()]);
+          showLatestBooking();
+          showToast(bookingStatusLabel(button.dataset.nextStatus));
+        } catch (error) {
+          console.error("Could not update the partner booking status.", error);
+          showToast(`Booking status update nahi hua: ${error.message}`);
+        }
+        return;
+      }
+      const updated = demoBookings.map(booking =>
+        booking.id === button.dataset.bookingId
+          ? { ...booking, status: button.dataset.nextStatus }
+          : booking
+      );
+      if (updated.every((booking, index) => booking === demoBookings[index])) return;
+      if (!saveDemoBookings(updated)) return;
+      demoBookings = updated;
+      renderWorkerRequests();
+      renderBookings();
+      showLatestBooking();
+      const messages = {
+        accepted: "Demo partner ne request accept ki.",
+        in_progress: "Demo booking ka kaam shuru hua.",
+        completed: "Demo booking complete hui."
+      };
+      showToast(messages[button.dataset.nextStatus]);
+    });
+    document.getElementById("bookingList").addEventListener("click", async event => {
+      if (event.target.closest("[data-sign-in]")) {
+        openAuthModal();
+        return;
+      }
+      const button = event.target.closest("[data-cancel]");
+      if (!button) return;
+      if (backendReady) {
+        try {
+          await apiRequest(`/v1/bookings/${encodeURIComponent(button.dataset.cancel)}/cancel`, { method: "POST" });
+          await Promise.all([renderBookings(), renderWorkerRequests()]);
+          showLatestBooking();
+          showToast("Booking request cancel ho gayi.");
+        } catch (error) {
+          console.error("Could not cancel the booking request.", error);
+          showToast(`Booking cancel nahi hui: ${error.message}`);
+        }
+        return;
+      }
+      const updated = demoBookings.map(booking =>
+        booking.id === button.dataset.cancel && ["requested", "accepted"].includes(booking.status)
+          ? { ...booking, status: "cancelled" }
+          : booking
+      );
+      if (updated.every((booking, index) => booking === demoBookings[index])) return;
+      if (!saveDemoBookings(updated)) return;
+      demoBookings = updated;
+      renderBookings();
+      renderWorkerRequests();
+      showLatestBooking();
+      showToast("Demo booking request cancel ho gayi.");
+    });
+    document.getElementById("accountNav").addEventListener("click", openAuthModal);
+    document.getElementById("profileButton").addEventListener("click", openAuthModal);
+    document.getElementById("authSwitch").addEventListener("click", () => {
+      authMode = authMode === "login" ? "signup" : "login";
+      document.getElementById("authMessage").textContent = "";
+      updateAuthUI();
+    });
+    document.getElementById("authForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const message = document.getElementById("authMessage");
+      const submit = document.getElementById("authSubmit");
+      submit.disabled = true;
+      try {
+        if (authSession) {
+          await supabaseAuthRequest("logout", null, authSession.access_token);
+          saveAuthSession(null);
+          apiBookings = [];
+          message.textContent = "Sign out ho gaya.";
+          renderBookings();
+          renderWorkerRequests();
+          return;
+        }
+        const data = new FormData(event.currentTarget);
+        const credentials = {
+          email: String(data.get("email")).trim(),
+          password: String(data.get("password"))
+        };
+        const endpoint = authMode === "signup"
+          ? "signup"
+          : "token?grant_type=password";
+        const result = await supabaseAuthRequest(endpoint, credentials);
+        const session = makeAuthSession(result);
+        if (!session) {
+          if (authMode === "signup" && result?.user) {
+            authMode = "login";
+            updateAuthUI();
+            message.textContent = "Email par confirmation link aaya hoga. Confirm karke sign in karein.";
+            return;
+          }
+          throw new Error("Sign-in response mein valid session nahi mila.");
+        }
+        saveAuthSession(session);
+        message.textContent = "Account connect ho gaya.";
+        closeAuthModal();
+        showToast(authMode === "signup" ? "Account ban gaya." : "Sign in ho gaya.");
+        authMode = "login";
+        if (pendingBookingAfterLogin) {
+          pendingBookingAfterLogin = false;
+          form.requestSubmit();
+        }
+        if (document.getElementById("bookingsView").hidden === false) renderBookings();
+        if (document.getElementById("workerView").hidden === false) renderWorkerRequests();
+      } catch (error) {
+        console.error("Sign-in request failed.", error);
+        message.textContent = error.message || "Sign-in nahi ho paaya.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    document.getElementById("closeAuth").addEventListener("click", closeAuthModal);
+    document.getElementById("closeModal").addEventListener("click", closeBooking);
+    document.getElementById("closeLocation").addEventListener("click", closeLocationPicker);
+    modal.addEventListener("click", event => { if (event.target === modal) closeBooking(); });
+    locationModal.addEventListener("click", event => { if (event.target === locationModal) closeLocationPicker(); });
+    document.getElementById("authBackdrop").addEventListener("click", event => {
+      if (event.target === event.currentTarget) closeAuthModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (document.getElementById("authBackdrop").classList.contains("open")) closeAuthModal();
+      if (modal.classList.contains("open")) closeBooking();
+      if (locationModal.classList.contains("open")) closeLocationPicker();
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      if (backendReady) {
+        if (!authSession) {
+          pendingBookingAfterLogin = true;
+          openAuthModal();
+          return;
+        }
+        const timeSlot = {
+          "Subah (9–12)": "morning",
+          "Dopahar (12–3)": "afternoon",
+          "Shaam (3–6)": "evening"
+        }[String(data.get("time"))];
+        try {
+          const created = await apiRequest("/v1/bookings", {
+            method: "POST",
+            body: {
+              service_id: selectedService.id,
+              customer_name: String(data.get("name")).trim(),
+              customer_phone: String(data.get("phone")).trim(),
+              address: String(data.get("address")).trim(),
+              city: String(data.get("city")).trim(),
+              pincode: String(data.get("pincode")).trim(),
+              scheduled_date: String(data.get("date")),
+              time_slot: timeSlot,
+              details: String(data.get("details") || "").trim() || null,
+              budget: eventMode ? String(data.get("budget") || "") || null : null
+            }
+          });
+          apiBookings = [created, ...apiBookings.filter(booking => booking.id !== created.id)];
+          form.reset();
+          closeBooking();
+          await renderBookings();
+          setMainView("bookings");
+          showLatestBooking();
+          showToast("Booking API aur database mein save ho gayi.");
+        } catch (error) {
+          console.error("Could not create the booking through the API.", error);
+          showToast(`Booking save nahi hui: ${error.message}`);
+        }
+        return;
+      }
+      const booking = {
+        id: `KS-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
+        type: eventMode ? "event" : "home",
+        serviceName: eventMode ? "Shaadi & Event quote" : selectedService.name,
+        date: String(data.get("date")),
+        time: String(data.get("time")),
+        budget: eventMode ? String(data.get("budget") || "") : "",
+        status: "requested"
+      };
+      const updated = [booking, ...demoBookings];
+      if (!saveDemoBookings(updated)) return;
+      demoBookings = updated;
+      renderBookings();
+      renderWorkerRequests();
+      showLatestBooking();
+      form.reset();
+      closeBooking();
+      setMainView("bookings");
+      showToast("Demo request is browser mein save hui; real worker ko nahi bheji gayi.");
+    });
+
+    restoreAuthSession();
+    demoBookings = backendReady ? [] : loadDemoBookings();
+    renderCategories();
+    renderServices();
+    renderBookings();
+    renderWorkerRequests();
+    showLatestBooking();
+    updateAuthUI();
+    if (backendReady) loadBackendCatalog();
+    setMainView("home");
+    const dateInput = document.getElementById("bookingDate");
+    const today = new Date();
+    dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  </script>
+</body>
+</html>

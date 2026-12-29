@@ -1,0 +1,690 @@
+{
+  "categories": [
+    {
+      "id": "electrical",
+      "name": "Electrician",
+      "icon": "electrician",
+      "sort_order": 0
+    },
+    {
+      "id": "plumbing",
+      "name": "Plumbing",
+      "icon": "plumber",
+      "sort_order": 1
+    },
+    {
+      "id": "appliances",
+      "name": "AC & appliances",
+      "icon": "appliance",
+      "sort_order": 2
+    },
+    {
+      "id": "carpentry",
+      "name": "Carpentry",
+      "icon": "carpenter",
+      "sort_order": 3
+    },
+    {
+      "id": "cleaning",
+      "name": "Cleaning & laundry",
+      "icon": "cleaning",
+      "sort_order": 4
+    },
+    {
+      "id": "pest",
+      "name": "Pest control",
+      "icon": "pest",
+      "sort_order": 5
+    },
+    {
+      "id": "painting",
+      "name": "Painting & repair",
+      "icon": "painting",
+      "sort_order": 6
+    },
+    {
+      "id": "interior",
+      "name": "Interior & ceiling",
+      "icon": "painting",
+      "sort_order": 7
+    },
+    {
+      "id": "water",
+      "name": "Water services",
+      "icon": "water",
+      "sort_order": 8
+    },
+    {
+      "id": "security",
+      "name": "CCTV & Wi-Fi",
+      "icon": "security",
+      "sort_order": 9
+    },
+    {
+      "id": "renovation",
+      "name": "Masonry & renovation",
+      "icon": "renovation",
+      "sort_order": 10
+    },
+    {
+      "id": "moving",
+      "name": "Home shifting",
+      "icon": "moving",
+      "sort_order": 11
+    },
+    {
+      "id": "garden",
+      "name": "Garden care",
+      "icon": "garden",
+      "sort_order": 12
+    },
+    {
+      "id": "household-help",
+      "name": "Ghar ki help",
+      "icon": "care",
+      "sort_order": 13
+    },
+    {
+      "id": "beauty",
+      "name": "Salon at home",
+      "icon": "beauty",
+      "sort_order": 14
+    },
+    {
+      "id": "events",
+      "name": "Shaadi & Events",
+      "icon": "spark",
+      "sort_order": 15
+    }
+  ],
+  "services": [
+    {
+      "id": "electrician",
+      "category_id": "electrical",
+      "name": "Electrician visit",
+      "icon": "electrician",
+      "description": "Switch, wiring, short circuit aur light repair"
+    },
+    {
+      "id": "fan",
+      "category_id": "electrical",
+      "name": "Fan fitting & repair",
+      "icon": "fan",
+      "description": "Ceiling, table aur exhaust fan"
+    },
+    {
+      "id": "light-fitting",
+      "category_id": "electrical",
+      "name": "Light, switch & socket fitting",
+      "icon": "electrician",
+      "description": "Nayi fitting, replacement aur repair"
+    },
+    {
+      "id": "inverter",
+      "category_id": "electrical",
+      "name": "Inverter & UPS service",
+      "icon": "appliance",
+      "description": "Battery, wiring aur backup issue"
+    },
+    {
+      "id": "mcb-panel",
+      "category_id": "electrical",
+      "name": "Fuse, MCB & distribution board",
+      "icon": "electrician",
+      "description": "Fuse trip, MCB/RCCB aur panel check"
+    },
+    {
+      "id": "earthing",
+      "category_id": "electrical",
+      "name": "Earthing & electrical safety check",
+      "icon": "security",
+      "description": "Earthing, voltage aur loose connection check"
+    },
+    {
+      "id": "doorbell",
+      "category_id": "electrical",
+      "name": "Doorbell & calling bell fitting",
+      "icon": "electrician",
+      "description": "Wired/wireless bell installation aur repair"
+    },
+    {
+      "id": "exhaust",
+      "category_id": "electrical",
+      "name": "Exhaust fan fitting",
+      "icon": "fan",
+      "description": "Kitchen aur bathroom exhaust fan"
+    },
+    {
+      "id": "chandelier",
+      "category_id": "electrical",
+      "name": "Chandelier & decorative light fitting",
+      "icon": "electrician",
+      "description": "Ceiling light installation aur replacement"
+    },
+    {
+      "id": "new-wiring",
+      "category_id": "electrical",
+      "name": "New wiring & electrical point",
+      "icon": "electrician",
+      "description": "Naya switchboard, socket ya appliance point"
+    },
+    {
+      "id": "pump-wiring",
+      "category_id": "electrical",
+      "name": "Motor & pump wiring",
+      "icon": "electrician",
+      "description": "Water pump connection aur starter wiring"
+    },
+    {
+      "id": "plumbing",
+      "category_id": "plumbing",
+      "name": "Nal aur pipe leak repair",
+      "icon": "plumber",
+      "description": "Tap, shower, sink aur pipe leakage"
+    },
+    {
+      "id": "drain",
+      "category_id": "plumbing",
+      "name": "Drain & blockage cleaning",
+      "icon": "plumber",
+      "description": "Kitchen sink, floor drain aur pipeline"
+    },
+    {
+      "id": "bath-fitting",
+      "category_id": "plumbing",
+      "name": "Bathroom fitting",
+      "icon": "water",
+      "description": "Tap, shower, basin aur health faucet"
+    },
+    {
+      "id": "toilet",
+      "category_id": "plumbing",
+      "name": "Toilet & flush repair",
+      "icon": "plumber",
+      "description": "Flush tank, seat aur leakage repair"
+    },
+    {
+      "id": "commode",
+      "category_id": "plumbing",
+      "name": "Commode installation & repair",
+      "icon": "plumber",
+      "description": "Commode fitting, seat aur flush connection"
+    },
+    {
+      "id": "tank-valve",
+      "category_id": "plumbing",
+      "name": "Water tank valve & float repair",
+      "icon": "water",
+      "description": "Tank overflow, ball valve aur inlet issue"
+    },
+    {
+      "id": "water-pump",
+      "category_id": "plumbing",
+      "name": "Water motor & pump installation",
+      "icon": "water",
+      "description": "Pump fitting, priming aur water flow issue"
+    },
+    {
+      "id": "water-pressure",
+      "category_id": "plumbing",
+      "name": "Low water pressure check",
+      "icon": "water",
+      "description": "Pipeline, valve aur pump pressure inspection"
+    },
+    {
+      "id": "hidden-leak",
+      "category_id": "plumbing",
+      "name": "Concealed pipe leak inspection",
+      "icon": "plumber",
+      "description": "Wall/floor seepage aur hidden leakage check"
+    },
+    {
+      "id": "new-pipeline",
+      "category_id": "plumbing",
+      "name": "New water pipeline fitting",
+      "icon": "plumber",
+      "description": "Kitchen, bathroom ya washing machine line"
+    },
+    {
+      "id": "ac",
+      "category_id": "appliances",
+      "name": "AC service & repair",
+      "icon": "ac",
+      "description": "Service, cooling issue aur installation"
+    },
+    {
+      "id": "fridge",
+      "category_id": "appliances",
+      "name": "Fridge repair",
+      "icon": "appliance",
+      "description": "Cooling, noise aur general repair"
+    },
+    {
+      "id": "washing-machine",
+      "category_id": "appliances",
+      "name": "Washing machine repair",
+      "icon": "appliance",
+      "description": "Drain, spin aur water-fill issue"
+    },
+    {
+      "id": "geyser",
+      "category_id": "appliances",
+      "name": "Geyser repair & fitting",
+      "icon": "water",
+      "description": "Heating issue, installation aur servicing"
+    },
+    {
+      "id": "chimney",
+      "category_id": "appliances",
+      "name": "Chimney & hob service",
+      "icon": "appliance",
+      "description": "Kitchen chimney cleaning aur hob repair"
+    },
+    {
+      "id": "microwave",
+      "category_id": "appliances",
+      "name": "Microwave repair",
+      "icon": "appliance",
+      "description": "Heating, buttons aur door issue"
+    },
+    {
+      "id": "tv",
+      "category_id": "appliances",
+      "name": "TV installation & repair",
+      "icon": "appliance",
+      "description": "Wall mounting, setup aur basic repair"
+    },
+    {
+      "id": "cooler",
+      "category_id": "appliances",
+      "name": "Air cooler service & repair",
+      "icon": "appliance",
+      "description": "Pump, motor, fan aur water leakage issue"
+    },
+    {
+      "id": "dishwasher",
+      "category_id": "appliances",
+      "name": "Dishwasher repair",
+      "icon": "appliance",
+      "description": "Drain, water intake aur cleaning issue"
+    },
+    {
+      "id": "carpentry",
+      "category_id": "carpentry",
+      "name": "Furniture & carpenter work",
+      "icon": "carpenter",
+      "description": "Bed, table, shelf aur cupboard repair"
+    },
+    {
+      "id": "door-lock",
+      "category_id": "carpentry",
+      "name": "Door, hinge & lock repair",
+      "icon": "security",
+      "description": "Door alignment, handle, latch aur lock"
+    },
+    {
+      "id": "drilling",
+      "category_id": "carpentry",
+      "name": "Drilling & wall mounting",
+      "icon": "carpenter",
+      "description": "TV, shelf, curtain rod aur frames"
+    },
+    {
+      "id": "assembly",
+      "category_id": "carpentry",
+      "name": "Furniture assembly",
+      "icon": "carpenter",
+      "description": "Bed, wardrobe, desk aur flat-pack items"
+    },
+    {
+      "id": "curtain-rod",
+      "category_id": "carpentry",
+      "name": "Curtain rod & blind fitting",
+      "icon": "carpenter",
+      "description": "Curtain rod, blinds aur wall brackets"
+    },
+    {
+      "id": "furniture-polish",
+      "category_id": "carpentry",
+      "name": "Furniture polish & touch-up",
+      "icon": "carpenter",
+      "description": "Wood polish, scratches aur minor restoration"
+    },
+    {
+      "id": "deep-clean",
+      "category_id": "cleaning",
+      "name": "Full home deep cleaning",
+      "icon": "cleaning",
+      "description": "Room, floor aur hard-to-reach areas"
+    },
+    {
+      "id": "kitchen-clean",
+      "category_id": "cleaning",
+      "name": "Kitchen deep cleaning",
+      "icon": "cleaning",
+      "description": "Chimney exterior, tiles, cabinets aur slab"
+    },
+    {
+      "id": "bathroom-clean",
+      "category_id": "cleaning",
+      "name": "Bathroom cleaning",
+      "icon": "cleaning",
+      "description": "Tiles, fittings, drain aur sanitization"
+    },
+    {
+      "id": "sofa-clean",
+      "category_id": "cleaning",
+      "name": "Sofa & mattress cleaning",
+      "icon": "cleaning",
+      "description": "Fabric vacuuming aur stain treatment"
+    },
+    {
+      "id": "laundry",
+      "category_id": "cleaning",
+      "name": "Laundry & ironing pickup",
+      "icon": "laundry",
+      "description": "Kapde dhulai, ironing aur pickup request"
+    },
+    {
+      "id": "carpet-clean",
+      "category_id": "cleaning",
+      "name": "Carpet & rug cleaning",
+      "icon": "cleaning",
+      "description": "Vacuum, stain treatment aur freshening"
+    },
+    {
+      "id": "move-clean",
+      "category_id": "cleaning",
+      "name": "Move-in / move-out cleaning",
+      "icon": "cleaning",
+      "description": "Khali ghar ki detailed cleaning"
+    },
+    {
+      "id": "pest-control",
+      "category_id": "pest",
+      "name": "Pest control",
+      "icon": "pest",
+      "description": "Cockroach, ant aur mosquito treatment"
+    },
+    {
+      "id": "termite",
+      "category_id": "pest",
+      "name": "Termite treatment",
+      "icon": "pest",
+      "description": "Inspection aur anti-termite treatment"
+    },
+    {
+      "id": "bedbug",
+      "category_id": "pest",
+      "name": "Bedbug treatment",
+      "icon": "pest",
+      "description": "Bed, mattress aur room treatment"
+    },
+    {
+      "id": "rodent",
+      "category_id": "pest",
+      "name": "Rodent control",
+      "icon": "pest",
+      "description": "Rat inspection aur control service"
+    },
+    {
+      "id": "painting",
+      "category_id": "painting",
+      "name": "Wall painting & touch-up",
+      "icon": "painting",
+      "description": "Room painting, putty aur minor touch-up"
+    },
+    {
+      "id": "exterior-paint",
+      "category_id": "painting",
+      "name": "Exterior painting",
+      "icon": "painting",
+      "description": "Exterior wall coating aur repainting estimate"
+    },
+    {
+      "id": "wallpaper",
+      "category_id": "painting",
+      "name": "Wallpaper & wall finish",
+      "icon": "painting",
+      "description": "Wallpaper fitting aur decorative finish"
+    },
+    {
+      "id": "waterproofing",
+      "category_id": "painting",
+      "name": "Waterproofing & seepage repair",
+      "icon": "water",
+      "description": "Bathroom, terrace aur damp wall check"
+    },
+    {
+      "id": "false-ceiling",
+      "category_id": "interior",
+      "name": "False ceiling installation",
+      "icon": "painting",
+      "description": "Gypsum, POP ceiling aur light cut-outs"
+    },
+    {
+      "id": "pop-design",
+      "category_id": "interior",
+      "name": "POP design & wall moulding",
+      "icon": "painting",
+      "description": "Ceiling borders, cornice aur decorative work"
+    },
+    {
+      "id": "partition",
+      "category_id": "interior",
+      "name": "Gypsum board partition",
+      "icon": "renovation",
+      "description": "Room divider, wall panel aur partition fitting"
+    },
+    {
+      "id": "modular-kitchen",
+      "category_id": "interior",
+      "name": "Modular kitchen & wardrobe",
+      "icon": "carpenter",
+      "description": "Design, fitting aur cabinet installation"
+    },
+    {
+      "id": "flooring",
+      "category_id": "interior",
+      "name": "Flooring & tile installation",
+      "icon": "renovation",
+      "description": "Tiles, flooring replacement aur grout repair"
+    },
+    {
+      "id": "interior",
+      "category_id": "interior",
+      "name": "Interior work consultation",
+      "icon": "painting",
+      "description": "Room makeover, layout aur finishing work"
+    },
+    {
+      "id": "ro",
+      "category_id": "water",
+      "name": "RO & water purifier service",
+      "icon": "water",
+      "description": "Filter change, service aur installation"
+    },
+    {
+      "id": "tank-clean",
+      "category_id": "water",
+      "name": "Water tank cleaning",
+      "icon": "water",
+      "description": "Overhead aur underground tank safai"
+    },
+    {
+      "id": "cctv",
+      "category_id": "security",
+      "name": "CCTV installation",
+      "icon": "security",
+      "description": "Camera fitting, setup aur basic check"
+    },
+    {
+      "id": "wifi",
+      "category_id": "security",
+      "name": "Wi-Fi & router setup",
+      "icon": "security",
+      "description": "Router setup, coverage aur connection issue"
+    },
+    {
+      "id": "video-doorbell",
+      "category_id": "security",
+      "name": "Video doorbell & smart lock",
+      "icon": "security",
+      "description": "Door access device fitting aur setup"
+    },
+    {
+      "id": "smart-home",
+      "category_id": "security",
+      "name": "Smart home device setup",
+      "icon": "security",
+      "description": "Smart switches, sensors aur home automation"
+    },
+    {
+      "id": "masonry",
+      "category_id": "renovation",
+      "name": "Mason & plaster repair",
+      "icon": "renovation",
+      "description": "Brickwork, plaster aur chhoti civil repair"
+    },
+    {
+      "id": "brickwork",
+      "category_id": "renovation",
+      "name": "Brickwork & wall construction",
+      "icon": "renovation",
+      "description": "Minor wall, opening aur brickwork contract"
+    },
+    {
+      "id": "marble-granite",
+      "category_id": "renovation",
+      "name": "Marble & granite fitting",
+      "icon": "renovation",
+      "description": "Kitchen counter, floor aur stone fitting"
+    },
+    {
+      "id": "tile-repair",
+      "category_id": "renovation",
+      "name": "Tile & grout repair",
+      "icon": "renovation",
+      "description": "Loose tiles, regrouting aur floor repair"
+    },
+    {
+      "id": "bathroom-renovation",
+      "category_id": "renovation",
+      "name": "Bathroom renovation",
+      "icon": "plumber",
+      "description": "Fittings, tiles aur plumbing ka project quote"
+    },
+    {
+      "id": "welding",
+      "category_id": "renovation",
+      "name": "Welding, grill & fabrication",
+      "icon": "renovation",
+      "description": "Gate, railing aur metal fitting work"
+    },
+    {
+      "id": "home-contract",
+      "category_id": "renovation",
+      "name": "Home renovation contract",
+      "icon": "partner",
+      "description": "Multiple kaam ke liye survey aur project quote"
+    },
+    {
+      "id": "home-cook",
+      "category_id": "household-help",
+      "name": "Home cook",
+      "icon": "food",
+      "description": "Rozana ya event ke liye ghar par cooking help"
+    },
+    {
+      "id": "house-help",
+      "category_id": "household-help",
+      "name": "House-help / maid",
+      "icon": "care",
+      "description": "Ghar ke daily kaam ke liye verified helper"
+    },
+    {
+      "id": "babysitter",
+      "category_id": "household-help",
+      "name": "Babysitter",
+      "icon": "care",
+      "description": "Bachchon ki dekhbhal ke liye helper request"
+    },
+    {
+      "id": "senior-assist",
+      "category_id": "household-help",
+      "name": "Senior-citizen assistance",
+      "icon": "care",
+      "description": "Ghar par daily assistance ke liye helper"
+    },
+    {
+      "id": "movers",
+      "category_id": "moving",
+      "name": "Packers & movers",
+      "icon": "moving",
+      "description": "Ghar shifting ke liye survey aur quote"
+    },
+    {
+      "id": "garden",
+      "category_id": "garden",
+      "name": "Gardening & plant care",
+      "icon": "garden",
+      "description": "Plant trimming, repotting aur garden upkeep"
+    },
+    {
+      "id": "home-beauty",
+      "category_id": "beauty",
+      "name": "Salon & grooming at home",
+      "icon": "beauty",
+      "description": "Ghar par salon service booking"
+    },
+    {
+      "id": "event-quote",
+      "category_id": "events",
+      "name": "Shaadi & Event quote",
+      "icon": "spark",
+      "description": "Event vendor, date aur budget ke liye quote request"
+    },
+    {
+      "id": "mehndi",
+      "category_id": "events",
+      "name": "Mehndi artist",
+      "icon": "mehndi",
+      "description": "Bridal, family aur guest mehndi booking"
+    },
+    {
+      "id": "bridal-makeup",
+      "category_id": "events",
+      "name": "Bridal makeup",
+      "icon": "makeup",
+      "description": "Bridal aur event makeup vendor request"
+    },
+    {
+      "id": "photo-video",
+      "category_id": "events",
+      "name": "Photo & video",
+      "icon": "photo",
+      "description": "Wedding photography, video aur album"
+    },
+    {
+      "id": "decoration",
+      "category_id": "events",
+      "name": "Event decoration",
+      "icon": "decor",
+      "description": "Stage, venue aur event decoration"
+    },
+    {
+      "id": "catering",
+      "category_id": "events",
+      "name": "Catering",
+      "icon": "food",
+      "description": "Wedding aur event catering quote"
+    },
+    {
+      "id": "dj-sound",
+      "category_id": "events",
+      "name": "DJ & sound",
+      "icon": "music",
+      "description": "DJ, sound system aur event music"
+    }
+  ]
+}
